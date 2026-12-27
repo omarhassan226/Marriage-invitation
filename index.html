@@ -199,7 +199,6 @@
         <li><a href="#gallery">الألبوم</a></li>
         <li><a href="#schedule">برنامج الحفل</a></li>
         <li><a href="#venue">القاعة</a></li>
-        <li><a href="#rsvp">تأكيد الحضور</a></li>
         <li><a href="#wishes">التهاني</a></li>
       </ul>
     </div>
@@ -268,7 +267,7 @@
           </div>
 
           <div class="hero__actions">
-            <a href="#rsvp" class="btn btn--gold">تأكيد الحضور 🤍</a>
+            <a href="#wishes" class="btn btn--gold">اترك تهنئة للعروسين 🤍</a>
             <a href="#venue" class="btn btn--outline">موقع القاعة 📍</a>
           </div>
 
@@ -448,84 +447,8 @@
       </div>
     </section>
 
-    <!-- 7. تأكيد الحضور (RSVP) -->
-    <section id="rsvp" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">يسعدنا تشريفكم</span>
-          <h2 class="section-title">تأكيد الحضور</h2>
-          <p class="section-desc">أخبرونا بتشريفكم لنستعد لاستقبالكم بما يليق بمحبتكم الغالية</p>
-          <div class="ornament-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
-          </div>
-        </div>
-
-        <div class="rsvp-card reveal reveal--scale">
-          <form id="rsvp-form" class="form-grid" novalidate>
-            <div class="form-group">
-              <label for="rsvp-name">الاسم الكريم *</label>
-              <input id="rsvp-name" type="text" class="form-control" placeholder="مثال: أ. محمد أحمد والعائلة" required />
-            </div>
-
-            <div class="form-group">
-              <label>هل ستشرفوننا بالحضور؟</label>
-              <div class="attendance-choices">
-                <label class="choice-pill">
-                  <input type="radio" name="attendance" value="yes" checked />
-                  <span>سأحضر بكل سرور 🤍</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="attendance" value="no" />
-                  <span>أعتذر لظروف خاصة 💐</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div id="rsvp-guests-group" class="form-group">
-                <label for="rsvp-guests">عدد الحضور (معك)</label>
-                <select id="rsvp-guests" class="form-control">
-                  <option value="1">شخص واحد (١)</option>
-                  <option value="2">شخصان (٢)</option>
-                  <option value="3">٣ أشخاص</option>
-                  <option value="4">٤ أشخاص</option>
-                  <option value="5">٥ أشخاص أو أكثر</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="rsvp-note">ملاحظة أو رسالة خاصة (اختياري)</label>
-                <input id="rsvp-note" type="text" class="form-control" placeholder="أي ملاحظة لطيفة للعروسين..." />
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn--gold" style="width: 100%; margin-top: 6px;">
-              تأكيد الرد وإرسال البهجة ✨
-            </button>
-          </form>
-
-          <!-- حالة النجاح بعد الإرسال -->
-          <div id="rsvp-success" class="rsvp-success" aria-live="polite">
-            <div class="rsvp-success__badge" aria-hidden="true">✓</div>
-            <h3 id="rsvp-success-title">يسعدنا ويشرفنا حضورك!</h3>
-            <p id="rsvp-success-desc">تم تسجيل تأكيد حضورك بكل سرور.</p>
-            <div class="rsvp-success__actions">
-              <a id="rsvp-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
-                💬 إرسال التأكيد عبر واتساب للعريس
-              </a>
-              <button id="rsvp-edit-btn" type="button" class="btn btn--outline">
-                تعديل الرد
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. دفتر التهاني والأمنيات (Guestbook) -->
-    <section id="wishes" class="section section--tinted">
+    <!-- 7. دفتر التهاني والأمنيات (Guestbook) -->
+    <section id="wishes" class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-kicker">كلمات تبقى ذكرى</span>
