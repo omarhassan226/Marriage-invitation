@@ -157,27 +157,67 @@
   animation: glowPulse 4s ease-in-out infinite;
 }
 
+/* إكليل الياسمين فوق الظرف */
+.envelope-garland {
+  width: clamp(230px, 60vw, 360px);
+  height: auto;
+  margin-bottom: -14px;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 4;
+  animation: floralSwayGentle 6.5s ease-in-out infinite;
+  transition: opacity 0.6s ease, transform 0.8s var(--ease-luxury);
+}
+
+.splash-overlay.is-card-rising .envelope-garland {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
 /* أغصان وردية تلتف خلف الظرف */
 .envelope-sprig {
   position: absolute;
-  width: 115px;
-  height: 115px;
+  width: 132px;
+  height: 132px;
   pointer-events: none;
+  mix-blend-mode: multiply;
   z-index: 0;
-  opacity: 0.85;
+  opacity: 0.9;
   transition: transform 1s var(--ease-luxury);
 }
 
 .envelope-sprig--right {
-  top: -36px;
-  right: -34px;
+  top: -40px;
+  right: -42px;
   transform: rotate(12deg);
 }
 
 .envelope-sprig--left {
-  bottom: -34px;
-  left: -36px;
+  bottom: -38px;
+  left: -42px;
   transform: rotate(192deg);
+}
+
+.envelope-sprig--top-left {
+  top: -36px;
+  left: -38px;
+  width: 112px;
+  height: 112px;
+  transform: rotate(-18deg);
+}
+
+.envelope-sprig--bottom-right {
+  bottom: -36px;
+  right: -38px;
+  width: 112px;
+  height: 112px;
+  transform: rotate(162deg);
+}
+
+@keyframes floralSwayGentle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
 }
 
 /* جسم الظرف */
@@ -612,6 +652,29 @@
 }
 
 @media (max-width: 480px) {
+  .splash-frame {
+    inset: 10px;
+  }
+  .splash-floral {
+    width: clamp(140px, 44vw, 210px);
+  }
+  .splash-floral--tr,
+  .splash-floral--bl {
+    width: clamp(110px, 34vw, 165px);
+    opacity: 0.58;
+  }
+  .splash-header {
+    margin-bottom: 16px;
+  }
+  .envelope-garland {
+    width: min(74vw, 260px);
+    margin-bottom: -10px;
+  }
+  .envelope-stage {
+    width: min(88vw, 355px);
+    height: min(60vw, 238px);
+    margin: 10px 0 22px;
+  }
   .wax-seal-btn {
     width: 74px;
     height: 74px;
@@ -624,7 +687,12 @@
     font-size: 1.15rem;
   }
   .envelope-sprig {
-    width: 82px;
-    height: 82px;
+    width: 84px;
+    height: 84px;
+  }
+  .envelope-sprig--top-left,
+  .envelope-sprig--bottom-right {
+    width: 74px;
+    height: 74px;
   }
 }

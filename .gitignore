@@ -4,6 +4,13 @@ Thumbs.db
 desktop.ini
 *.log
 
-# مجلدات المحررين
+# مجلدات المحررين والحزم
 .vscode/
 .idea/
+node_modules/
+.vercel/
+
+# متغيرات البيئة السرية (لا تُرفع أبداً على GitHub)
+.env
+.env.local
+.env.*.local

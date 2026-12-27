@@ -1,7 +1,7 @@
 /**
  * ============================================================================
- *  الملف الرئيسي لتهيئة دعوة الزفاف الفاخرة
- *  العد التنازلي + بناء الأقسام من config.js + الألبوم (Lightbox) + التقويم
+ *  الملف الرئيسي لتهيئة دعوة زفاف عمر ودنيا
+ *  أيقونات Google Fonts Material Symbols + العد التنازلي + الألبوم + التقويم
  * ============================================================================
  */
 
@@ -19,18 +19,9 @@
     toastTimeout = setTimeout(() => toast.classList.remove("is-shown"), 3200);
   };
 
-  /* أيقونات SVG أنيقة للخط الزمني وبرنامج الحفل */
-  const ICONS = {
-    sparkle: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8L12 3z"/></svg>`,
-    heart: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
-    rings: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9.5" cy="13.5" r="5.5"/><circle cx="15" cy="13.5" r="5.5"/><path d="M15 8l1.6-2.8L15 3.5l-1.6 1.7L15 8z"/></svg>`,
-    crown: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18l-2-10-4.5 4L12 6l-2.5 6L5 8l-2 10z"/></svg>`,
-    welcome: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6l2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6l2.8-2.8"/><circle cx="12" cy="12" r="3.5"/></svg>`,
-    contract: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
-    zaffah: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-    dinner: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V7"/><circle cx="12" cy="6" r="1"/></svg>`,
-    cake: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6z"/><path d="M7 12V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M12 7V4"/></svg>`
-  };
+  function renderIcon(name, extraClass = "") {
+    return `<span class="material-symbols-rounded ${extraClass}" aria-hidden="true">${escapeText(name)}</span>`;
+  }
 
   function getGuestNameFromUrl() {
     try {
@@ -47,13 +38,19 @@
     if (el && typeof text === "string") el.textContent = text;
   }
 
+  function escapeText(str) {
+    const d = document.createElement("div");
+    d.textContent = str || "";
+    return d.innerHTML;
+  }
+
   /* 1. ملء النصوص والبيانات الأساسية من config.js */
   function hydrateContent(guestName) {
     if (!cfg) return;
     const { couple, event, venue, heroImage } = cfg;
     const couplePair = `${couple.groomName} & ${couple.brideName}`;
 
-    document.title = `دعوة زفاف ${couple.groomName} و ${couple.brideName} 💍`;
+    document.title = `دعوة زفاف ${couple.groomName} و ${couple.brideName}`;
 
     // الظرف وشاشة الترحيب
     setText("splash-bismillah", couple.bismillah);
@@ -66,17 +63,18 @@
 
     if (guestName) {
       if (splashGuestEl) {
-        splashGuestEl.innerHTML = `إلى ضيفنا العزيز: <strong>${escapeText(guestName)}</strong>`;
+        splashGuestEl.innerHTML = `${renderIcon("auto_awesome", "icon-sm")} <span>إلى ضيفنا العزيز: <strong>${escapeText(guestName)}</strong></span>`;
       }
       if (heroGuestEl) {
-        heroGuestEl.innerHTML = `✨ دعوة خاصة إلى: <strong>${escapeText(guestName)}</strong>`;
+        heroGuestEl.hidden = false;
+        heroGuestEl.innerHTML = `${renderIcon("auto_awesome", "icon-sm")} <span>دعوة خاصة إلى: <strong>${escapeText(guestName)}</strong></span>`;
       }
     } else {
       if (splashGuestEl) {
-        splashGuestEl.innerHTML = `دعوة خاصة لحضور <strong>حفل زفافنا</strong>`;
+        splashGuestEl.innerHTML = `<span>دعوة خاصة لحضور <strong>حفل زفافنا</strong></span>`;
       }
       if (heroGuestEl) {
-        heroGuestEl.innerHTML = `🤍 أهلاً بكم في <strong>ليلة العمر</strong>`;
+        heroGuestEl.hidden = true;
       }
     }
 
@@ -104,9 +102,6 @@
     setText("venue-city", venue.city);
     setText("venue-address", venue.address);
     setText("venue-date-time", `${event.displayDay} ${event.displayDate} (${event.displayHijri}) — ${event.displayTime}`);
-    setText("venue-dress-code", venue.dressCode);
-    setText("venue-parking", venue.parkingNote);
-    setText("venue-extra-note", venue.extraNote);
 
     const mapLink = document.getElementById("venue-map-link");
     if (mapLink) mapLink.href = venue.googleMapsUrl;
@@ -119,14 +114,14 @@
     // التذييل
     setText("footer-monogram", couplePair);
     setText("footer-dua", couple.closingDua);
-    setText("footer-copy", `صُنعت بكل حب بمناسبة زفاف ${couple.groomName} و ${couple.brideName} — ${event.displayDate}`);
+    setText("footer-copy", `صُنعت بكل محبة بمناسبة زفاف ${couple.groomName} و ${couple.brideName} — ${event.displayDate}`);
 
-    // بناء الخط الزمني (حكايتنا)
+    // بناء الخط الزمني (حكايتنا) بأيقونات Google Material Symbols
     const timelineEl = document.getElementById("story-timeline");
     if (timelineEl && Array.isArray(cfg.story)) {
       timelineEl.innerHTML = cfg.story.map((item, idx) => `
         <div class="timeline-item reveal ${idx % 2 === 0 ? "reveal--right" : "reveal--left"}">
-          <div class="timeline-node" aria-hidden="true">${ICONS[item.icon] || ICONS.heart}</div>
+          <div class="timeline-node" aria-hidden="true">${renderIcon(item.icon || "favorite")}</div>
           <div class="timeline-card">
             <span class="timeline-card__date">${escapeText(item.date)}</span>
             <h3 class="timeline-card__title">${escapeText(item.title)}</h3>
@@ -136,15 +131,13 @@
       `).join("");
     }
 
-    // بناء برنامج الحفل
+    // بناء برنامج الحفل (أيقونة Google Material Symbols + عنوان فقط)
     const scheduleEl = document.getElementById("schedule-grid");
     if (scheduleEl && Array.isArray(cfg.schedule)) {
       scheduleEl.innerHTML = cfg.schedule.map((item, idx) => `
         <article class="schedule-card reveal reveal-delay-${(idx % 4) + 1}">
-          <div class="schedule-card__icon" aria-hidden="true">${ICONS[item.icon] || ICONS.sparkle}</div>
-          <span class="schedule-card__time">${escapeText(item.time)}</span>
+          <div class="schedule-card__icon" aria-hidden="true">${renderIcon(item.icon || "auto_awesome", "icon-lg")}</div>
           <h3 class="schedule-card__title">${escapeText(item.title)}</h3>
-          <p class="schedule-card__desc">${escapeText(item.description)}</p>
         </article>
       `).join("");
     }
@@ -164,13 +157,7 @@
     }
   }
 
-  function escapeText(str) {
-    const d = document.createElement("div");
-    d.textContent = str || "";
-    return d.innerHTML;
-  }
-
-  /* 2. العد التنازلي الحي لليلة العمر */
+  /* 2. العد التنازلي الحي */
   function initCountdown() {
     const targetMs = new Date(cfg.event.isoDate).getTime();
     const dEl = document.getElementById("cd-days");
@@ -192,7 +179,7 @@
         sEl.textContent = "00";
         if (liveMsg) {
           liveMsg.hidden = false;
-          liveMsg.textContent = "اليوم هو ليلة العمر! أهلاً بكم في حفل زفافنا 💍✨";
+          liveMsg.textContent = "اليوم هو حفل زفافنا! أهلاً بكم في قاعة La Jole ببورسعيد";
         }
         return;
       }
@@ -212,7 +199,7 @@
     setInterval(tick, 1000);
   }
 
-  /* 3. إضافة الحدث إلى تقويم جوجل + تنزيل ملف .ics للآيفون والأندرويد */
+  /* 3. إضافة الحدث إلى تقويم جوجل + تنزيل ملف .ics */
   function initCalendarButtons() {
     const googleBtn = document.getElementById("add-google-cal");
     const icsBtn = document.getElementById("download-ics");
@@ -253,15 +240,15 @@
         const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = "wedding-invitation.ics";
+        link.download = "omar-donia-wedding.ics";
         link.click();
         URL.revokeObjectURL(link.href);
-        window.showToast("تم تنزيل موعد الزفاف للتقويم 📅✨");
+        window.showToast("تم حفظ موعد الزفاف في التقويم بنجاح");
       });
     }
   }
 
-  /* 4. عارض الصور المكبر (Lightbox) */
+  /* 4. عارض الصور المكبر (Lightbox) مع دعم السحب باللمس على الموبايل */
   function initLightbox() {
     const lightbox = document.getElementById("lightbox");
     const imgEl = document.getElementById("lightbox-img");
@@ -274,6 +261,7 @@
     if (!lightbox || !imgEl || photos.length === 0) return;
 
     let currentIdx = 0;
+    let touchStartX = 0;
 
     function showPhoto(index) {
       currentIdx = (index + photos.length) % photos.length;
@@ -301,6 +289,17 @@
     if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
     if (prevBtn) prevBtn.addEventListener("click", () => showPhoto(currentIdx - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => showPhoto(currentIdx + 1));
+
+    lightbox.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        showPhoto(dx > 0 ? currentIdx - 1 : currentIdx + 1);
+      }
+    }, { passive: true });
 
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
@@ -330,17 +329,15 @@
       });
     }
 
-    // إظهار شريط التنقل عند التمرير
     const navbar = document.getElementById("navbar");
     if (navbar) {
       const handleScroll = () => {
-        navbar.classList.toggle("is-visible", window.scrollY > 180);
+        navbar.classList.toggle("is-visible", window.scrollY > 140);
       };
       window.addEventListener("scroll", handleScroll, { passive: true });
       handleScroll();
     }
 
-    // كشف العناصر بنعومة عند التمرير
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -350,11 +347,10 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
 
       revealEls.forEach((el) => observer.observe(el));
 
-      // تأكد من ظهور عناصر الهيرو فور فتح الظرف
       document.addEventListener("wedding:envelope-opened", () => {
         document.querySelectorAll(".hero .reveal").forEach((el) => el.classList.add("is-visible"));
       });
@@ -375,7 +371,6 @@
     if (window.WeddingEnvelope) window.WeddingEnvelope.initEnvelope();
     if (window.WeddingParticles) window.WeddingParticles.initAmbientPetals();
     if (window.WeddingInteractive) {
-      window.WeddingInteractive.initRSVP(guestName);
       window.WeddingInteractive.initWishes(guestName);
       window.WeddingInteractive.initGuestLinkModal();
     }

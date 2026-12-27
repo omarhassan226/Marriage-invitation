@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" fill="none">
+  <defs>
+    <linearGradient id="vineGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9B66B" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#C89B49" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#EED492" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#C89B49" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#D9B66B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jasLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5B799"/>
+      <stop offset="100%" stop-color="#6B7E60"/>
+    </linearGradient>
+    <radialGradient id="jasPetal" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FDF6EA"/>
+      <stop offset="100%" stop-color="#EBD9BC"/>
+    </radialGradient>
+    <radialGradient id="blushRoseMid" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF8F5"/>
+      <stop offset="55%" stop-color="#F2C8C2"/>
+      <stop offset="100%" stop-color="#D18E85"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sweeping Graceful Botanical Arch Vine -->
+  <path d="M 30 88 Q 200 42 360 66 Q 520 42 690 88" stroke="url(#vineGold)" stroke-width="2.2" fill="none"/>
+  <path d="M 90 96 Q 230 62 360 76 Q 490 62 630 96" stroke="#859779" stroke-width="1.3" opacity="0.55" fill="none"/>
+
+  <!-- Symmetrical Jasmine & Eucalyptus Leaves -->
+  <g fill="url(#jasLeaf)" opacity="0.85">
+    <path d="M 135 66 C 154 44 182 44 190 60 C 170 72 150 74 135 66 Z"/>
+    <path d="M 215 56 C 236 34 266 36 274 52 C 252 64 230 64 215 56 Z"/>
+    <path d="M 282 64 C 306 42 332 46 338 62 C 316 74 294 74 282 64 Z"/>
+    <path d="M 248 76 C 266 94 294 96 304 82 C 284 72 264 70 248 76 Z" opacity="0.78"/>
+
+    <path d="M 585 66 C 566 44 538 44 530 60 C 550 72 570 74 585 66 Z"/>
+    <path d="M 505 56 C 484 34 454 36 446 52 C 468 64 490 64 505 56 Z"/>
+    <path d="M 438 64 C 414 42 388 46 382 62 C 404 74 426 74 438 64 Z"/>
+    <path d="M 472 76 C 454 94 426 96 416 82 C 436 72 456 70 472 76 Z" opacity="0.78"/>
+  </g>
+
+  <!-- White 5-Petal Star Jasmine Blossoms (Left Side) -->
+  <g transform="translate(185 62) scale(0.82)">
+    <ellipse cx="0" cy="-16" rx="7" ry="15" fill="url(#jasPetal)"/>
+    <ellipse cx="15" cy="-5" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(72 15 -5)"/>
+    <ellipse cx="9" cy="13" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(144 9 13)"/>
+    <ellipse cx="-9" cy="13" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(216 -9 13)"/>
+    <ellipse cx="-15" cy="-5" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(288 -15 -5)"/>
+    <circle cx="0" cy="0" r="5" fill="#E6C16C"/>
+  </g>
+
+  <g transform="translate(278 60) scale(0.95)">
+    <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="url(#jasPetal)"/>
+    <ellipse cx="15" cy="-5" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(72 15 -5)"/>
+    <ellipse cx="9" cy="13" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(144 9 13)"/>
+    <ellipse cx="-9" cy="13" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(216 -9 13)"/>
+    <ellipse cx="-15" cy="-5" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(288 -15 -5)"/>
+    <circle cx="0" cy="0" r="5.5" fill="#E6C16C"/>
+  </g>
+
+  <!-- White 5-Petal Star Jasmine Blossoms (Right Side) -->
+  <g transform="translate(442 60) scale(0.95)">
+    <ellipse cx="0" cy="-16" rx="7.5" ry="15" fill="url(#jasPetal)"/>
+    <ellipse cx="15" cy="-5" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(72 15 -5)"/>
+    <ellipse cx="9" cy="13" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(144 9 13)"/>
+    <ellipse cx="-9" cy="13" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(216 -9 13)"/>
+    <ellipse cx="-15" cy="-5" rx="7.5" ry="15" fill="url(#jasPetal)" transform="rotate(288 -15 -5)"/>
+    <circle cx="0" cy="0" r="5.5" fill="#E6C16C"/>
+  </g>
+
+  <g transform="translate(535 62) scale(0.82)">
+    <ellipse cx="0" cy="-16" rx="7" ry="15" fill="url(#jasPetal)"/>
+    <ellipse cx="15" cy="-5" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(72 15 -5)"/>
+    <ellipse cx="9" cy="13" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(144 9 13)"/>
+    <ellipse cx="-9" cy="13" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(216 -9 13)"/>
+    <ellipse cx="-15" cy="-5" rx="7" ry="15" fill="url(#jasPetal)" transform="rotate(288 -15 -5)"/>
+    <circle cx="0" cy="0" r="5" fill="#E6C16C"/>
+  </g>
+
+  <!-- Center Focal Blush Rose & White Lily Crown -->
+  <g transform="translate(360 66)">
+    <circle cx="-22" cy="-2" r="18" fill="url(#jasPetal)" opacity="0.94"/>
+    <circle cx="22" cy="-2" r="18" fill="url(#jasPetal)" opacity="0.94"/>
+    <circle cx="0" cy="-14" r="20" fill="url(#blushRoseMid)" opacity="0.95"/>
+    <circle cx="0" cy="10" r="19" fill="url(#blushRoseMid)" opacity="0.92"/>
+    <circle cx="0" cy="-2" r="16" fill="#FBE6E1"/>
+    <path d="M -8 -2 C -6 -10 8 -10 9 -2 C 10 6 -4 10 -8 3 C -9 -1 -4 -5 2 -4" stroke="#B67169" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <circle cx="0" cy="-2" r="3.5" fill="#DFB864"/>
+  </g>
+
+  <!-- Delicate Lily-of-the-Valley Pearls & Golden Buds -->
+  <g fill="#FFFDF8" stroke="#D8B36A" stroke-width="0.9">
+    <circle cx="118" cy="76" r="5"/><circle cx="132" cy="84" r="4"/>
+    <circle cx="602" cy="76" r="5"/><circle cx="588" cy="84" r="4"/>
+    <circle cx="322" cy="84" r="4.5"/><circle cx="398" cy="84" r="4.5"/>
+  </g>
+  <g fill="#DFB864" opacity="0.9">
+    <circle cx="236" cy="46" r="3"/><circle cx="484" cy="46" r="3"/>
+    <circle cx="332" cy="44" r="2.6"/><circle cx="388" cy="44" r="2.6"/>
+  </g>
+</svg>
