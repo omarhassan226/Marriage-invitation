@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="hallWall" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#3C2B25"/>
+      <stop offset="45%" stop-color="#6B4F40"/>
+      <stop offset="100%" stop-color="#2D1F1B"/>
+    </linearGradient>
+    <radialGradient id="chandelierGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFCE8" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#F7DA96" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#F7DA96" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A722B"/>
+      <stop offset="50%" stop-color="#F1D899"/>
+      <stop offset="100%" stop-color="#9A722B"/>
+    </linearGradient>
+    <linearGradient id="tableCloth" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF4"/>
+      <stop offset="100%" stop-color="#E2CEB2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Royal Ballroom Architecture -->
+  <rect width="800" height="600" fill="url(#hallWall)"/>
+
+  <!-- Three Grand Illuminated Arched Windows -->
+  <g>
+    <path d="M 90 420 L 90 190 C 90 110 230 110 230 190 L 230 420 Z" fill="#F5DFB5" opacity="0.22" stroke="url(#goldTrim)" stroke-width="3"/>
+    <path d="M 315 420 L 315 170 C 315 80 485 80 485 170 L 485 420 Z" fill="#FFF2D2" opacity="0.28" stroke="url(#goldTrim)" stroke-width="4"/>
+    <path d="M 570 420 L 570 190 C 570 110 710 110 710 190 L 710 420 Z" fill="#F5DFB5" opacity="0.22" stroke="url(#goldTrim)" stroke-width="3"/>
+  </g>
+
+  <!-- Polished Marble Ballroom Floor -->
+  <rect x="0" y="420" width="800" height="180" fill="#42302A"/>
+  <ellipse cx="400" cy="480" rx="340" ry="70" fill="#F3D295" opacity="0.16"/>
+
+  <!-- Grand Crystal Chandelier (Center) -->
+  <g transform="translate(400 120)">
+    <circle cx="0" cy="30" r="150" fill="url(#chandelierGlow)"/>
+    <line x1="0" y1="-120" x2="0" y2="0" stroke="url(#goldTrim)" stroke-width="4"/>
+    <!-- Crystal Tiers -->
+    <ellipse cx="0" cy="10" rx="88" ry="18" stroke="#FFF4D2" stroke-width="3" fill="#FFF8E2" fill-opacity="0.35"/>
+    <ellipse cx="0" cy="36" rx="64" ry="14" stroke="#FFF4D2" stroke-width="2.5" fill="#FFF8E2" fill-opacity="0.4"/>
+    <ellipse cx="0" cy="60" rx="38" ry="10" stroke="#FFF4D2" stroke-width="2" fill="#FFF8E2" fill-opacity="0.45"/>
+    <!-- Hanging Crystal Strands -->
+    <g stroke="#FFF8E3" stroke-width="1.5" opacity="0.85">
+      <line x1="-70" y1="14" x2="-52" y2="38"/>
+      <line x1="-35" y1="22" x2="-26" y2="62"/>
+      <line x1="0" y1="24" x2="0" y2="76"/>
+      <line x1="35" y1="22" x2="26" y2="62"/>
+      <line x1="70" y1="14" x2="52" y2="38"/>
+    </g>
+    <polygon points="0,72 8,86 0,98 -8,86" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Side Chandeliers -->
+  <g transform="translate(160 140) scale(0.55)">
+    <circle cx="0" cy="30" r="130" fill="url(#chandelierGlow)"/>
+    <line x1="0" y1="-260" x2="0" y2="0" stroke="url(#goldTrim)" stroke-width="4"/>
+    <ellipse cx="0" cy="14" rx="78" ry="16" stroke="#FFF4D2" stroke-width="3" fill="#FFF8E2" fill-opacity="0.4"/>
+    <ellipse cx="0" cy="40" rx="48" ry="12" stroke="#FFF4D2" stroke-width="2" fill="#FFF8E2" fill-opacity="0.45"/>
+  </g>
+  <g transform="translate(640 140) scale(0.55)">
+    <circle cx="0" cy="30" r="130" fill="url(#chandelierGlow)"/>
+    <line x1="0" y1="-260" x2="0" y2="0" stroke="url(#goldTrim)" stroke-width="4"/>
+    <ellipse cx="0" cy="14" rx="78" ry="16" stroke="#FFF4D2" stroke-width="3" fill="#FFF8E2" fill-opacity="0.4"/>
+    <ellipse cx="0" cy="40" rx="48" ry="12" stroke="#FFF4D2" stroke-width="2" fill="#FFF8E2" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Reception Banquet Tables with White & Blush Rose Centerpieces -->
+  <!-- Left Table -->
+  <g transform="translate(175 495)">
+    <path d="M -105 0 L 105 0 L 122 105 L -122 105 Z" fill="url(#tableCloth)"/>
+    <ellipse cx="0" cy="0" rx="105" ry="22" fill="#FFFDF8" stroke="#DFC38C" stroke-width="1.5"/>
+    <!-- Gold Vase & Centerpiece -->
+    <path d="M -8 -2 L -4 -52 L 4 -52 L 8 -2 Z" fill="url(#goldTrim)"/>
+    <circle cx="0" cy="-64" r="24" fill="#FAF0E8"/>
+    <circle cx="-18" cy="-58" r="16" fill="#EBBDB5"/>
+    <circle cx="18" cy="-58" r="16" fill="#EBBDB5"/>
+    <circle cx="0" cy="-76" r="15" fill="#FFF9F2"/>
+    <!-- Glowing Taper Candles -->
+    <rect x="-46" y="-34" width="4" height="32" fill="#FFFDF8"/>
+    <circle cx="-44" cy="-38" r="12" fill="url(#chandelierGlow)"/>
+    <rect x="42" y="-34" width="4" height="32" fill="#FFFDF8"/>
+    <circle cx="44" cy="-38" r="12" fill="url(#chandelierGlow)"/>
+  </g>
+
+  <!-- Right Table -->
+  <g transform="translate(625 495)">
+    <path d="M -105 0 L 105 0 L 122 105 L -122 105 Z" fill="url(#tableCloth)"/>
+    <ellipse cx="0" cy="0" rx="105" ry="22" fill="#FFFDF8" stroke="#DFC38C" stroke-width="1.5"/>
+    <path d="M -8 -2 L -4 -52 L 4 -52 L 8 -2 Z" fill="url(#goldTrim)"/>
+    <circle cx="0" cy="-64" r="24" fill="#FAF0E8"/>
+    <circle cx="-18" cy="-58" r="16" fill="#EBBDB5"/>
+    <circle cx="18" cy="-58" r="16" fill="#EBBDB5"/>
+    <circle cx="0" cy="-76" r="15" fill="#FFF9F2"/>
+    <rect x="-46" y="-34" width="4" height="32" fill="#FFFDF8"/>
+    <circle cx="-44" cy="-38" r="12" fill="url(#chandelierGlow)"/>
+    <rect x="42" y="-34" width="4" height="32" fill="#FFFDF8"/>
+    <circle cx="44" cy="-38" r="12" fill="url(#chandelierGlow)"/>
+  </g>
+
+  <!-- Royal Kosha / Stage Focal Centerpiece -->
+  <g transform="translate(400 412)">
+    <path d="M -82 8 L -82 -52 C -82 -106 82 -106 82 -52 L 82 8" stroke="url(#goldTrim)" stroke-width="5" fill="none"/>
+    <circle cx="-62" cy="-74" r="20" fill="#F9ECE4"/>
+    <circle cx="0" cy="-94" r="24" fill="#FFF9F2"/>
+    <circle cx="62" cy="-74" r="20" fill="#F9ECE4"/>
+    <circle cx="-34" cy="-88" r="16" fill="#E8B8B0"/>
+    <circle cx="34" cy="-88" r="16" fill="#E8B8B0"/>
+    <!-- Royal Cream Sofa -->
+    <rect x="-56" y="-22" width="112" height="30" rx="12" fill="#FAF0E2" stroke="url(#goldTrim)" stroke-width="2.5"/>
+  </g>
+</svg>

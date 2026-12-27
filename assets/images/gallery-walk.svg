@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="twilightSky" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#3B2E36"/>
+      <stop offset="38%" stop-color="#765359"/>
+      <stop offset="72%" stop-color="#D49B7E"/>
+      <stop offset="100%" stop-color="#F4D3A9"/>
+    </linearGradient>
+    <radialGradient id="lanternHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7D4" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F2C679" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F2C679" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pathGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F5D3A1" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#4A3531" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Romantic Twilight Courtyard Sky -->
+  <rect width="800" height="600" fill="url(#twilightSky)"/>
+
+  <!-- Palace Garden Cypress & Arch Silhouettes -->
+  <path d="M 0 380 L 0 160 Q 70 150 95 250 L 95 380 Z" fill="#322325" opacity="0.72"/>
+  <path d="M 800 380 L 800 160 Q 730 150 705 250 L 705 380 Z" fill="#322325" opacity="0.72"/>
+  <path d="M 110 385 Q 155 210 195 385 Z" fill="#3B2A2B" opacity="0.6"/>
+  <path d="M 605 385 Q 645 210 690 385 Z" fill="#3B2A2B" opacity="0.6"/>
+
+  <!-- Twinkling Overhead String Lights -->
+  <path d="M 0 90 Q 400 190 800 90" stroke="#F8DEA0" stroke-width="1.3" opacity="0.7" fill="none"/>
+  <path d="M 0 155 Q 400 245 800 155" stroke="#F8DEA0" stroke-width="1.2" opacity="0.6" fill="none"/>
+  <path d="M 40 220 Q 400 295 760 220" stroke="#F8DEA0" stroke-width="1" opacity="0.5" fill="none"/>
+
+  <!-- Glowing Warm String Bulbs -->
+  <g>
+    <circle cx="120" cy="126" r="18" fill="url(#lanternHalo)"/>
+    <circle cx="240" cy="152" r="20" fill="url(#lanternHalo)"/>
+    <circle cx="400" cy="166" r="22" fill="url(#lanternHalo)"/>
+    <circle cx="560" cy="152" r="20" fill="url(#lanternHalo)"/>
+    <circle cx="680" cy="126" r="18" fill="url(#lanternHalo)"/>
+
+    <circle cx="170" cy="194" r="16" fill="url(#lanternHalo)"/>
+    <circle cx="310" cy="214" r="18" fill="url(#lanternHalo)"/>
+    <circle cx="490" cy="214" r="18" fill="url(#lanternHalo)"/>
+    <circle cx="630" cy="194" r="16" fill="url(#lanternHalo)"/>
+  </g>
+
+  <!-- Courtyard Perspective Promenade -->
+  <rect x="0" y="380" width="800" height="220" fill="#362524"/>
+  <polygon points="315,380 485,380 680,600 120,600" fill="url(#pathGlow)"/>
+
+  <!-- Candle Lanterns & White Rose Arrangements Lining the Walkway -->
+  <g>
+    <circle cx="265" cy="415" r="22" fill="url(#lanternHalo)"/>
+    <circle cx="535" cy="415" r="22" fill="url(#lanternHalo)"/>
+    <circle cx="210" cy="485" r="28" fill="url(#lanternHalo)"/>
+    <circle cx="590" cy="485" r="28" fill="url(#lanternHalo)"/>
+    <circle cx="145" cy="560" r="34" fill="url(#lanternHalo)"/>
+    <circle cx="655" cy="560" r="34" fill="url(#lanternHalo)"/>
+
+    <circle cx="250" cy="428" r="16" fill="#F8ECE3" opacity="0.88"/>
+    <circle cx="550" cy="428" r="16" fill="#F8ECE3" opacity="0.88"/>
+    <circle cx="192" cy="505" r="22" fill="#F6E5DC" opacity="0.9"/>
+    <circle cx="608" cy="505" r="22" fill="#F6E5DC" opacity="0.9"/>
+  </g>
+
+  <!-- Bride & Groom Walking Hand-in-Hand into the Glow -->
+  <g transform="translate(400 415)">
+    <!-- Groom (Left) -->
+    <ellipse cx="-32" cy="-76" rx="14" ry="17" fill="#231917"/>
+    <path d="M -46 -56 L -18 -56 L -12 30 L -18 110 L -34 110 L -36 42 L -42 110 L -58 110 L -56 20 Z" fill="#231917"/>
+    <!-- Holding Hands Link -->
+    <path d="M -14 -24 Q 0 -10 14 -24" stroke="#EBC99D" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Bride (Right) -->
+    <ellipse cx="32" cy="-68" rx="13" ry="16" fill="#2F211E"/>
+    <path d="M 32 -66 C 52 -46 76 16 90 112 C 66 122 36 122 18 112 Z" fill="#FFFDF9" opacity="0.34"/>
+    <path d="M 22 -48 L 42 -48 L 48 4 C 66 44 82 82 94 116 C 60 128 8 128 -14 114 C 2 78 14 42 20 4 Z" fill="#FAF0E4"/>
+    <path d="M 20 4 Q 34 10 48 4" stroke="#DFBE7B" stroke-width="2.5" fill="none"/>
+  </g>
+</svg>

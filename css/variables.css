@@ -1,0 +1,59 @@
+/* ==========================================================================
+   المتغيرات اللونية والخطوط — هوية الزفاف الملكي الفاخر
+   ========================================================================== */
+
+:root {
+  /* لوحة الألوان العاجية والذهبية الدافئة */
+  --bg-ivory: #FAF6F0;
+  --bg-ivory-soft: #FCF9F4;
+  --bg-cream: #F3EADF;
+  --bg-champagne: #EBE0CF;
+  --bg-card: rgba(255, 253, 249, 0.86);
+  --bg-glass: rgba(250, 246, 240, 0.78);
+
+  /* درجات الذهبي الملكي */
+  --gold-primary: #C29648;
+  --gold-bright: #DFBE7B;
+  --gold-soft: #EBD8AE;
+  --gold-deep: #8C6726;
+  --gold-gradient: linear-gradient(135deg, #9C742E 0%, #E7CE90 48%, #B28637 100%);
+  --gold-shimmer: linear-gradient(110deg, #9F7730 15%, #F2DFAC 45%, #FFF4D4 50%, #DFBE7B 55%, #9F7730 85%);
+
+  /* درجات الختم الشمعي والورد */
+  --burgundy: #7A2434;
+  --burgundy-light: #9B3649;
+  --burgundy-deep: #4A121D;
+  --blush: #E7C4BF;
+  --blush-soft: #F6E6E3;
+  --sage: #7E8E76;
+
+  /* ألوان النصوص */
+  --ink-dark: #2A1F1A;
+  --ink-body: #4E3E36;
+  --ink-muted: #847063;
+  --ink-light: #FFFDF9;
+
+  /* الخطوط العربية والزخرفية */
+  --font-calligraphy: 'Aref Ruqaa', 'Amiri', serif;
+  --font-serif: 'Amiri', Georgia, serif;
+  --font-sans: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-latin: 'Cormorant Garamond', Georgia, serif;
+
+  /* الظلال الفاخرة */
+  --shadow-soft: 0 10px 35px rgba(42, 31, 26, 0.06);
+  --shadow-card: 0 18px 50px rgba(68, 48, 30, 0.09);
+  --shadow-gold: 0 12px 32px rgba(194, 150, 72, 0.24);
+  --shadow-envelope: 0 30px 70px rgba(42, 26, 18, 0.22), 0 8px 24px rgba(138, 102, 42, 0.14);
+
+  /* الحدود والزوايا */
+  --border-gold: 1px solid rgba(194, 150, 72, 0.34);
+  --border-gold-strong: 1.5px solid rgba(194, 150, 72, 0.6);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-arch: 240px 240px 20px 20px;
+
+  /* التوقيتات */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}

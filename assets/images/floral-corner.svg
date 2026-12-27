@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+  <defs>
+    <radialGradient id="roseBlush1" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF7F4"/>
+      <stop offset="45%" stop-color="#F2D1CB"/>
+      <stop offset="85%" stop-color="#DBA69E"/>
+      <stop offset="100%" stop-color="#C48980"/>
+    </radialGradient>
+    <radialGradient id="roseIvory" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FBF2E4"/>
+      <stop offset="100%" stop-color="#E6CEAE"/>
+    </radialGradient>
+    <radialGradient id="roseDeep" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#F6DCD7"/>
+      <stop offset="55%" stop-color="#D79A92"/>
+      <stop offset="100%" stop-color="#A8615B"/>
+    </radialGradient>
+    <linearGradient id="leafSage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A6B49B"/>
+      <stop offset="55%" stop-color="#7E8F74"/>
+      <stop offset="100%" stop-color="#5B6B52"/>
+    </linearGradient>
+    <linearGradient id="leafGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D89C"/>
+      <stop offset="50%" stop-color="#C89D4C"/>
+      <stop offset="100%" stop-color="#9A722B"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Soft Watercolor Wash Halo -->
+  <circle cx="95" cy="95" r="110" fill="#F3DDD8" opacity="0.22" filter="url(#softGlow)"/>
+  <circle cx="210" cy="60" r="65" fill="#EDE0C9" opacity="0.22" filter="url(#softGlow)"/>
+  <circle cx="62" cy="215" r="65" fill="#E3EAE0" opacity="0.24" filter="url(#softGlow)"/>
+
+  <!-- Sweeping Gold Botanical Stems -->
+  <path d="M 15 15 Q 140 24 335 42" stroke="url(#leafGold)" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M 15 15 Q 28 145 45 340" stroke="url(#leafGold)" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M 42 42 Q 165 60 285 95" stroke="url(#leafSage)" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 42 42 Q 65 170 98 288" stroke="url(#leafSage)" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Eucalyptus & Olive Leaves along Horizontal Branch -->
+  <g opacity="0.88">
+    <path d="M 165 36 C 185 10 218 12 225 32 C 204 48 178 48 165 36 Z" fill="url(#leafSage)"/>
+    <path d="M 192 52 C 216 40 248 52 246 72 C 220 78 198 68 192 52 Z" fill="url(#leafSage)" opacity="0.82"/>
+    <path d="M 240 38 C 266 18 296 22 300 40 C 276 54 252 50 240 38 Z" fill="url(#leafSage)" opacity="0.78"/>
+    <path d="M 284 44 C 310 30 338 36 340 50 C 316 60 296 54 284 44 Z" fill="url(#leafGold)" opacity="0.72"/>
+    <path d="M 218 76 C 242 66 266 80 262 96 C 238 98 222 90 218 76 Z" fill="url(#leafGold)" opacity="0.65"/>
+  </g>
+
+  <!-- Eucalyptus & Olive Leaves along Vertical Branch -->
+  <g opacity="0.88">
+    <path d="M 38 166 C 12 186 14 218 34 226 C 50 205 50 179 38 166 Z" fill="url(#leafSage)"/>
+    <path d="M 55 192 C 42 216 54 248 74 246 C 80 220 70 198 55 192 Z" fill="url(#leafSage)" opacity="0.82"/>
+    <path d="M 40 242 C 20 268 24 298 42 302 C 56 278 52 254 40 242 Z" fill="url(#leafSage)" opacity="0.78"/>
+    <path d="M 46 286 C 32 312 38 340 52 342 C 62 318 56 298 46 286 Z" fill="url(#leafGold)" opacity="0.72"/>
+    <path d="M 78 220 C 68 244 82 268 98 264 C 100 240 92 224 78 220 Z" fill="url(#leafGold)" opacity="0.65"/>
+  </g>
+
+  <!-- Diagonal Accent Leaves Behind Main Bouquet -->
+  <path d="M 92 92 C 138 66 178 96 172 138 C 134 148 100 126 92 92 Z" fill="url(#leafSage)" opacity="0.75"/>
+  <path d="M 88 112 C 122 146 112 190 78 196 C 62 162 68 128 88 112 Z" fill="url(#leafSage)" opacity="0.7"/>
+  <path d="M 118 82 C 156 56 192 66 196 90 C 166 106 134 102 118 82 Z" fill="url(#leafGold)" opacity="0.58"/>
+
+  <!-- Secondary Ivory Garden Rose (Top Right of Corner) -->
+  <g transform="translate(154 64) scale(0.76)">
+    <ellipse cx="0" cy="-18" rx="22" ry="18" fill="url(#roseIvory)" opacity="0.95"/>
+    <ellipse cx="18" cy="-4" rx="20" ry="22" fill="url(#roseIvory)" opacity="0.95"/>
+    <ellipse cx="10" cy="18" rx="22" ry="18" fill="url(#roseIvory)" opacity="0.92"/>
+    <ellipse cx="-14" cy="16" rx="20" ry="18" fill="url(#roseIvory)" opacity="0.92"/>
+    <ellipse cx="-18" cy="-6" rx="18" ry="20" fill="url(#roseIvory)" opacity="0.95"/>
+    <circle cx="0" cy="0" r="18" fill="url(#roseBlush1)" opacity="0.55"/>
+    <path d="M -8 -2 C -6 -10 8 -10 9 -1 C 10 8 -5 12 -9 4 C -11 -1 -5 -6 1 -5 C 5 -4 6 2 1 4" stroke="#C59858" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.75"/>
+  </g>
+
+  <!-- Secondary Ivory Garden Rose (Bottom Left of Corner) -->
+  <g transform="translate(66 154) scale(0.74)">
+    <ellipse cx="0" cy="-18" rx="22" ry="18" fill="url(#roseIvory)" opacity="0.95"/>
+    <ellipse cx="18" cy="-4" rx="20" ry="22" fill="url(#roseIvory)" opacity="0.95"/>
+    <ellipse cx="10" cy="18" rx="22" ry="18" fill="url(#roseIvory)" opacity="0.92"/>
+    <ellipse cx="-14" cy="16" rx="20" ry="18" fill="url(#roseIvory)" opacity="0.92"/>
+    <ellipse cx="-18" cy="-6" rx="18" ry="20" fill="url(#roseIvory)" opacity="0.95"/>
+    <circle cx="0" cy="0" r="17" fill="url(#roseBlush1)" opacity="0.5"/>
+    <path d="M -8 -2 C -6 -10 8 -10 9 -1 C 10 8 -5 12 -9 4 C -11 -1 -5 -6 1 -5 C 5 -4 6 2 1 4" stroke="#C59858" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.75"/>
+  </g>
+
+  <!-- Main Focal Blush Peony / Garden Rose -->
+  <g transform="translate(82 82)">
+    <!-- Outer lush petals -->
+    <ellipse cx="0" cy="-32" rx="34" ry="26" fill="url(#roseBlush1)" opacity="0.92"/>
+    <ellipse cx="30" cy="-12" rx="28" ry="32" fill="url(#roseBlush1)" opacity="0.92"/>
+    <ellipse cx="22" cy="24" rx="32" ry="26" fill="url(#roseBlush1)" opacity="0.92"/>
+    <ellipse cx="-18" cy="26" rx="30" ry="26" fill="url(#roseBlush1)" opacity="0.92"/>
+    <ellipse cx="-30" cy="-8" rx="26" ry="30" fill="url(#roseBlush1)" opacity="0.92"/>
+    <!-- Mid petals -->
+    <ellipse cx="12" cy="-16" rx="22" ry="18" fill="url(#roseDeep)" opacity="0.65"/>
+    <ellipse cx="16" cy="12" rx="20" ry="22" fill="url(#roseDeep)" opacity="0.65"/>
+    <ellipse cx="-12" cy="14" rx="22" ry="18" fill="url(#roseDeep)" opacity="0.62"/>
+    <ellipse cx="-14" cy="-12" rx="18" ry="20" fill="url(#roseDeep)" opacity="0.65"/>
+    <!-- Inner center rose spiral -->
+    <circle cx="0" cy="0" r="19" fill="url(#roseBlush1)"/>
+    <path d="M -12 -3 C -10 -15 11 -16 14 -2 C 16 11 -6 17 -13 6 C -16 -2 -7 -10 2 -8 C 8 -7 9 3 2 6 C -3 8 -7 3 -3 -1" stroke="#A6655F" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.75"/>
+    <circle cx="0" cy="0" r="4" fill="#DFBE7B" opacity="0.8"/>
+  </g>
+
+  <!-- Delicate Rose Buds -->
+  <g transform="translate(222 44) rotate(22)">
+    <path d="M -12 4 C -10 -12 10 -12 12 4 C 6 12 -6 12 -12 4 Z" fill="url(#roseDeep)" opacity="0.86"/>
+    <path d="M -8 6 C -4 12 4 12 8 6 C 4 8 -4 8 -8 6 Z" fill="url(#leafSage)"/>
+  </g>
+  <g transform="translate(46 222) rotate(-65)">
+    <path d="M -12 4 C -10 -12 10 -12 12 4 C 6 12 -6 12 -12 4 Z" fill="url(#roseDeep)" opacity="0.86"/>
+    <path d="M -8 6 C -4 12 4 12 8 6 C 4 8 -4 8 -8 6 Z" fill="url(#leafSage)"/>
+  </g>
+
+  <!-- Baby's Breath & Golden Pollen Berries -->
+  <g fill="#DFBE7B" opacity="0.88">
+    <circle cx="195" cy="86" r="3.5"/>
+    <circle cx="206" cy="94" r="2.6"/>
+    <circle cx="186" cy="96" r="2.2"/>
+    <circle cx="268" cy="58" r="3.2"/>
+    <circle cx="278" cy="64" r="2.3"/>
+    <circle cx="88" cy="196" r="3.5"/>
+    <circle cx="96" cy="208" r="2.5"/>
+    <circle cx="58" cy="270" r="3.2"/>
+    <circle cx="66" cy="280" r="2.2"/>
+    <circle cx="136" cy="136" r="3"/>
+    <circle cx="146" cy="126" r="2.2"/>
+    <circle cx="128" cy="148" r="2"/>
+  </g>
+  <g fill="#FFFDF9" stroke="#D9B774" stroke-width="0.8" opacity="0.9">
+    <circle cx="174" cy="108" r="4"/>
+    <circle cx="110" cy="174" r="4"/>
+    <circle cx="246" cy="70" r="3.5"/>
+    <circle cx="72" cy="248" r="3.5"/>
+  </g>
+</svg>

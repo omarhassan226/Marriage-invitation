@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="sunsetSky" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F7E8D0"/>
+      <stop offset="32%" stop-color="#F2D1B3"/>
+      <stop offset="65%" stop-color="#DFAD8F"/>
+      <stop offset="100%" stop-color="#765148"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#FFF9E6" stop-opacity="1"/>
+      <stop offset="38%" stop-color="#F8DCAA" stop-opacity="0.72"/>
+      <stop offset="75%" stop-color="#E5AF88" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E5AF88" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBD396"/>
+      <stop offset="50%" stop-color="#C49648"/>
+      <stop offset="100%" stop-color="#8B6425"/>
+    </linearGradient>
+    <linearGradient id="gownGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F5E9D9"/>
+      <stop offset="100%" stop-color="#D8C0A8"/>
+    </linearGradient>
+    <linearGradient id="veilGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F7E6D5" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#352824"/>
+      <stop offset="100%" stop-color="#1D1513"/>
+    </linearGradient>
+    <radialGradient id="bokehLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBE8" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#F6D99B" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F6D99B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="blurTiny" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+
+  <!-- Romantic Golden Hour Sky -->
+  <rect width="600" height="800" fill="url(#sunsetSky)"/>
+  <circle cx="300" cy="370" r="270" fill="url(#sunGlow)"/>
+
+  <!-- Distant Palace Horizon Silhouettes -->
+  <path d="M 0 600 Q 150 565 300 580 T 600 590 L 600 800 L 0 800 Z" fill="#8C6457" opacity="0.45"/>
+  <path d="M 0 645 Q 190 620 330 638 T 600 635 L 600 800 L 0 800 Z" fill="#5D4039" opacity="0.55"/>
+
+  <!-- Dreamy Golden Bokeh Circles -->
+  <g opacity="0.85">
+    <circle cx="145" cy="210" r="24" fill="url(#bokehLight)"/>
+    <circle cx="455" cy="195" r="28" fill="url(#bokehLight)"/>
+    <circle cx="195" cy="320" r="16" fill="url(#bokehLight)"/>
+    <circle cx="410" cy="300" r="20" fill="url(#bokehLight)"/>
+    <circle cx="300" cy="140" r="22" fill="url(#bokehLight)"/>
+    <circle cx="245" cy="240" r="12" fill="url(#bokehLight)"/>
+    <circle cx="365" cy="230" r="14" fill="url(#bokehLight)"/>
+    <circle cx="120" cy="430" r="18" fill="url(#bokehLight)"/>
+    <circle cx="482" cy="410" r="22" fill="url(#bokehLight)"/>
+  </g>
+
+  <!-- Grand Golden Palace Floral Archway -->
+  <path d="M 76 800 L 76 310 C 76 140 176 58 300 58 C 424 58 524 140 524 310 L 524 800" stroke="url(#archGold)" stroke-width="6" fill="none" opacity="0.9"/>
+  <path d="M 94 800 L 94 315 C 94 158 186 78 300 78 C 414 78 506 158 506 315 L 506 800" stroke="url(#archGold)" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <!-- Twinkling Fairy Lights Draped Across Arch -->
+  <path d="M 95 270 Q 300 335 505 270" stroke="#F8E1A6" stroke-width="1.2" opacity="0.7" fill="none"/>
+  <path d="M 110 205 Q 300 265 490 205" stroke="#F8E1A6" stroke-width="1.2" opacity="0.65" fill="none"/>
+  <g fill="#FFF9E0" filter="url(#blurTiny)">
+    <circle cx="155" cy="292" r="4"/>
+    <circle cx="220" cy="306" r="4.5"/>
+    <circle cx="300" cy="312" r="5"/>
+    <circle cx="380" cy="306" r="4.5"/>
+    <circle cx="445" cy="292" r="4"/>
+    <circle cx="185" cy="228" r="3.8"/>
+    <circle cx="260" cy="242" r="4.2"/>
+    <circle cx="340" cy="242" r="4.2"/>
+    <circle cx="415" cy="228" r="3.8"/>
+  </g>
+
+  <!-- Lush Floral Clusters Adorning the Arch -->
+  <g opacity="0.94">
+    <!-- Left Arch Florals -->
+    <ellipse cx="96" cy="235" rx="34" ry="26" fill="#6F7E66" transform="rotate(-25 96 235)"/>
+    <ellipse cx="118" cy="182" rx="32" ry="22" fill="#829278" transform="rotate(-40 118 182)"/>
+    <circle cx="96" cy="215" r="24" fill="#F8ECE5"/>
+    <circle cx="116" cy="186" r="22" fill="#E8B8B0"/>
+    <circle cx="88" cy="252" r="19" fill="#EED3CA"/>
+    <circle cx="132" cy="154" r="18" fill="#FAF2E8"/>
+    <!-- Right Arch Florals -->
+    <ellipse cx="504" cy="235" rx="34" ry="26" fill="#6F7E66" transform="rotate(25 504 235)"/>
+    <ellipse cx="482" cy="182" rx="32" ry="22" fill="#829278" transform="rotate(40 482 182)"/>
+    <circle cx="504" cy="215" r="24" fill="#F8ECE5"/>
+    <circle cx="484" cy="186" r="22" fill="#E8B8B0"/>
+    <circle cx="512" cy="252" r="19" fill="#EED3CA"/>
+    <circle cx="468" cy="154" r="18" fill="#FAF2E8"/>
+    <!-- Crown Top Bouquet -->
+    <ellipse cx="265" cy="70" rx="30" ry="18" fill="#77876D" transform="rotate(-12 265 70)"/>
+    <ellipse cx="335" cy="70" rx="30" ry="18" fill="#77876D" transform="rotate(12 335 70)"/>
+    <circle cx="300" cy="64" r="24" fill="#FFF8F0"/>
+    <circle cx="272" cy="72" r="19" fill="#E7B7AF"/>
+    <circle cx="328" cy="72" r="19" fill="#E7B7AF"/>
+    <circle cx="300" cy="64" r="11" fill="#DFBE7B" opacity="0.5"/>
+  </g>
+
+  <!-- Candlelit Marble Courtyard Floor -->
+  <rect x="0" y="660" width="600" height="140" fill="#46312C" opacity="0.72"/>
+  <ellipse cx="300" cy="705" rx="190" ry="34" fill="#F6D59A" opacity="0.22" filter="url(#blurSoft)"/>
+
+  <!-- Groom Silhouette (Left) -->
+  <g>
+    <!-- Head & Hair -->
+    <ellipse cx="260" cy="396" rx="22" ry="26" fill="#2A1F1C"/>
+    <!-- Neck & Shoulders / Tailored Tuxedo -->
+    <path d="M 248 418 L 272 418 L 288 438 C 304 446 312 468 308 495 L 302 585 L 296 710 L 268 710 L 260 605 L 252 710 L 222 710 L 216 575 L 208 488 C 206 458 218 442 236 436 Z" fill="url(#suitGrad)"/>
+    <!-- Crisp White Shirt Collar Hint -->
+    <path d="M 252 424 L 264 448 L 274 426 Z" fill="#F7EFE4" opacity="0.85"/>
+    <!-- Groom Arm Gently Reaching Bride's Waist -->
+    <path d="M 294 452 Q 324 486 336 512" stroke="#241A17" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bride Silhouette (Right) -->
+  <g>
+    <!-- Flowing Translucent Cathedral Veil -->
+    <path d="M 342 406 C 378 430 426 510 456 718 C 415 735 362 738 334 720 C 338 610 342 480 342 406 Z" fill="url(#veilGrad)"/>
+    <!-- Bride Head / Modest Chignon & Hair -->
+    <ellipse cx="338" cy="410" rx="20" ry="24" fill="#3A2823"/>
+    <circle cx="352" cy="404" r="10" fill="#3A2823"/>
+    <!-- Delicate Gold Hairpiece -->
+    <path d="M 338 394 Q 350 392 356 402" stroke="#EED28C" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Modest Flowing Ivory Lace Gown -->
+    <path d="M 326 436 C 314 446 306 468 308 502 L 312 536 C 288 595 268 666 254 726 C 304 748 394 748 446 724 C 418 656 392 590 368 534 L 372 496 C 374 466 364 446 350 436 Z" fill="url(#gownGrad)"/>
+    <!-- Gown Waist Satin Ribbon -->
+    <path d="M 312 534 Q 340 542 368 534" stroke="#DFBE7B" stroke-width="3" fill="none" opacity="0.8"/>
+    <!-- Soft Gown Skirt Folds -->
+    <path d="M 326 544 Q 312 634 294 728" stroke="#D4B89B" stroke-width="1.5" opacity="0.55" fill="none"/>
+    <path d="M 344 546 Q 348 638 352 734" stroke="#D4B89B" stroke-width="1.5" opacity="0.55" fill="none"/>
+    <path d="M 360 544 Q 382 634 404 726" stroke="#D4B89B" stroke-width="1.5" opacity="0.55" fill="none"/>
+    <!-- Bridal Bouquet -->
+    <circle cx="316" cy="542" r="16" fill="#F9EEE6"/>
+    <circle cx="308" cy="536" r="9" fill="#E8B8B0"/>
+    <circle cx="322" cy="534" r="8" fill="#829278"/>
+  </g>
+
+  <!-- Subtle Floating Rose Petals & Sparkles -->
+  <g fill="#F8DCAA" opacity="0.85">
+    <circle cx="298" cy="378" r="3"/>
+    <circle cx="310" cy="364" r="2"/>
+    <circle cx="230" cy="490" r="2.5"/>
+    <circle cx="395" cy="470" r="3"/>
+    <circle cx="170" cy="560" r="2.5"/>
+    <circle cx="445" cy="555" r="2.5"/>
+  </g>
+  <ellipse cx="184" cy="468" rx="7" ry="4" fill="#F3C7C0" transform="rotate(-30 184 468)" opacity="0.78"/>
+  <ellipse cx="428" cy="485" rx="6" ry="3.5" fill="#F3C7C0" transform="rotate(24 428 485)" opacity="0.78"/>
+  <ellipse cx="220" cy="640" rx="8" ry="4" fill="#F6D6CF" transform="rotate(15 220 640)" opacity="0.72"/>
+</svg>
