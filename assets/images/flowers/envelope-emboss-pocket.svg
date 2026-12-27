@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" fill="none">
+  <defs>
+    <!-- Deep Tactile Blind-Embossed Floral Relief for Left & Right Envelope Pockets -->
+    <filter id="pocketEmboss" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="1.6" dy="2" stdDeviation="1.4" flood-color="#877660" flood-opacity="0.48"/>
+      <feDropShadow dx="-1.1" dy="-1.1" stdDeviation="0.7" flood-color="#FFFFFF" flood-opacity="0.96"/>
+    </filter>
+    <radialGradient id="embossRose" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F6F0E5"/>
+      <stop offset="100%" stop-color="#E4D9C7"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Left Pocket Lush Embossed Rose & Botanical Spray -->
+  <g filter="url(#pocketEmboss)" stroke="#DDD2C0" stroke-width="0.65" fill="url(#embossRose)">
+    <!-- Embossed foliage -->
+    <path d="M 18 92 C 44 74 78 80 86 100 C 60 112 32 108 18 92 Z"/>
+    <path d="M 22 146 C 58 134 94 148 98 174 C 66 184 36 172 22 146 Z"/>
+    <path d="M 16 210 C 48 196 82 208 86 232 C 58 242 30 232 16 210 Z"/>
+    <path d="M 52 246 C 84 236 116 250 120 274 C 90 282 62 270 52 246 Z"/>
+    <path d="M 28 270 C 56 268 82 284 80 304 C 54 304 34 290 28 270 Z"/>
+
+    <!-- Sculpted Embossed Garden Rose (Left Center) -->
+    <g transform="translate(64 156)">
+      <ellipse cx="0" cy="-26" rx="22" ry="16"/>
+      <ellipse cx="24" cy="-8" rx="18" ry="22"/>
+      <ellipse cx="16" cy="20" rx="22" ry="16"/>
+      <ellipse cx="-16" cy="20" rx="20" ry="16"/>
+      <ellipse cx="-24" cy="-6" rx="18" ry="20"/>
+      <circle cx="0" cy="0" r="16"/>
+      <path d="M -9 -2 C -7 -11 8 -11 10 -1 C 11 8 -5 12 -10 4 C -11 -1 -5 -6 2 -5" stroke="#C8BBA7" stroke-width="1.5" fill="none"/>
+    </g>
+
+    <!-- Secondary Embossed Blossom (Lower Left) -->
+    <g transform="translate(52 238) scale(0.72)">
+      <ellipse cx="0" cy="-22" rx="18" ry="14"/>
+      <ellipse cx="20" cy="-6" rx="16" ry="18"/>
+      <ellipse cx="12" cy="18" rx="18" ry="14"/>
+      <ellipse cx="-14" cy="16" rx="18" ry="14"/>
+      <ellipse cx="-20" cy="-6" rx="16" ry="18"/>
+      <circle cx="0" cy="0" r="12"/>
+    </g>
+
+    <!-- Delicate embossed dots & tendrils -->
+    <path d="M 96 186 Q 128 206 146 236" stroke="#DFD5C3" stroke-width="1.8" fill="none"/>
+    <circle cx="118" cy="196" r="4.5"/><circle cx="132" cy="214" r="4"/><circle cx="144" cy="232" r="3.5"/>
+    <circle cx="96" cy="126" r="5"/><circle cx="110" cy="138" r="3.8"/>
+  </g>
+
+  <!-- Right Pocket Lush Embossed Rose & Botanical Spray (Mirror) -->
+  <g transform="translate(500 0) scale(-1 1)" filter="url(#pocketEmboss)" stroke="#DDD2C0" stroke-width="0.65" fill="url(#embossRose)">
+    <path d="M 18 92 C 44 74 78 80 86 100 C 60 112 32 108 18 92 Z"/>
+    <path d="M 22 146 C 58 134 94 148 98 174 C 66 184 36 172 22 146 Z"/>
+    <path d="M 16 210 C 48 196 82 208 86 232 C 58 242 30 232 16 210 Z"/>
+    <path d="M 52 246 C 84 236 116 250 120 274 C 90 282 62 270 52 246 Z"/>
+    <path d="M 28 270 C 56 268 82 284 80 304 C 54 304 34 290 28 270 Z"/>
+
+    <g transform="translate(64 156)">
+      <ellipse cx="0" cy="-26" rx="22" ry="16"/>
+      <ellipse cx="24" cy="-8" rx="18" ry="22"/>
+      <ellipse cx="16" cy="20" rx="22" ry="16"/>
+      <ellipse cx="-16" cy="20" rx="20" ry="16"/>
+      <ellipse cx="-24" cy="-6" rx="18" ry="20"/>
+      <circle cx="0" cy="0" r="16"/>
+      <path d="M -9 -2 C -7 -11 8 -11 10 -1 C 11 8 -5 12 -10 4 C -11 -1 -5 -6 2 -5" stroke="#C8BBA7" stroke-width="1.5" fill="none"/>
+    </g>
+
+    <g transform="translate(52 238) scale(0.72)">
+      <ellipse cx="0" cy="-22" rx="18" ry="14"/>
+      <ellipse cx="20" cy="-6" rx="16" ry="18"/>
+      <ellipse cx="12" cy="18" rx="18" ry="14"/>
+      <ellipse cx="-14" cy="16" rx="18" ry="14"/>
+      <ellipse cx="-20" cy="-6" rx="16" ry="18"/>
+      <circle cx="0" cy="0" r="12"/>
+    </g>
+
+    <path d="M 96 186 Q 128 206 146 236" stroke="#DFD5C3" stroke-width="1.8" fill="none"/>
+    <circle cx="118" cy="196" r="4.5"/><circle cx="132" cy="214" r="4"/><circle cx="144" cy="232" r="3.5"/>
+    <circle cx="96" cy="126" r="5"/><circle cx="110" cy="138" r="3.8"/>
+  </g>
+</svg>

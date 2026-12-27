@@ -26,6 +26,7 @@ window.WEDDING_CONFIG = {
     isoEndDate: "2027-04-01T00:30:00+02:00",
     displayDay: "الأربعاء",
     displayDate: "٣١ مارس ٢٠٢٧",
+    numericDate: "31.03.2027",
     displayHijri: "٢٣ شوال ١٤٤٨ هـ",
     displayTime: "السابعة مساءً (٧:٠٠ م)",
     calendarTitle: "حفل زفاف عمر ودنيا — قاعة La Jole بورسعيد",
@@ -47,10 +48,10 @@ window.WEDDING_CONFIG = {
     enabled: true
   },
 
-  // 5. إعدادات الموسيقى الهادئة والمؤثرة
+  // 5. إعدادات الموسيقى الهادئة والمؤثرة (مقطع 01:35 - 04:00 مع إعادة تلقائية)
   music: {
     customAudioPath: "assets/audio/wedding-music.mp3",
-    trackTitle: "موسيقى الزفاف — ألف الصلاة والسلام",
+    trackTitle: "زفة طلت عروس — موسيقى الزفاف",
     volume: 0.6,
     autoPlayOnOpen: true
   },
