@@ -1249,6 +1249,12 @@ button, input, textarea, select {
   transform: translateY(-3px);
 }
 
+.wish-state-card {
+  text-align: center;
+  padding: 36px 24px;
+  color: var(--ink-muted);
+}
+
 .wish-card__quote-mark {
   position: absolute;
   top: 12px;

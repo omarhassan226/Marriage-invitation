@@ -1,15 +1,18 @@
 /**
  * ============================================================================
- *  تأكيد الحضور (RSVP) + دفتر التهاني والأمنيات + صانع رابط الدعوة الخاصة
+ *  دفتر التهاني والأمنيات المتصل بقاعدة البيانات (MongoDB Atlas via /api/wishes)
+ *  + صانع رابط الدعوة الخاصة باسم كل ضيف (?guest=...)
  * ============================================================================
  */
 
 (function () {
   const STORAGE_KEYS = {
-    WISHES: "wedding_luxury_wishes_v1",
-    LIKED: "wedding_luxury_liked_v1",
-    RSVP: "wedding_luxury_rsvp_v1"
+    WISHES_FALLBACK: "wedding_luxury_wishes_v1",
+    LIKED: "wedding_luxury_liked_v1"
   };
+
+  const API_ENDPOINT = "/api/wishes";
+  const isRemoteHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
 
   function escapeHTML(str) {
     const div = document.createElement("div");
@@ -17,116 +20,25 @@
     return div.innerHTML;
   }
 
-  function buildWhatsAppUrl(message) {
-    const phone = (window.WEDDING_CONFIG && window.WEDDING_CONFIG.whatsapp && window.WEDDING_CONFIG.whatsapp.phone) || "";
-    const cleanPhone = phone.replace(/[^\d]/g, "");
-    const encoded = encodeURIComponent(message);
-    return cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
-  }
+  function formatArabicDate(isoOrLabel) {
+    if (!isoOrLabel) return "الآن";
+    const d = new Date(isoOrLabel);
+    if (Number.isNaN(d.getTime())) return String(isoOrLabel);
 
-  /* --------------------------------------------------------------------------
-     1. نموذج تأكيد الحضور (RSVP)
-     -------------------------------------------------------------------------- */
-  function initRSVP(guestNameFromUrl) {
-    const form = document.getElementById("rsvp-form");
-    const successBox = document.getElementById("rsvp-success");
-    const nameInput = document.getElementById("rsvp-name");
-    const guestsGroup = document.getElementById("rsvp-guests-group");
-    const whatsappBtn = document.getElementById("rsvp-whatsapp-btn");
-    const editBtn = document.getElementById("rsvp-edit-btn");
-    const successTitle = document.getElementById("rsvp-success-title");
-    const successDesc = document.getElementById("rsvp-success-desc");
+    const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 60) return "الآن";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `منذ ${diffMin.toLocaleString("ar-EG")} دقيقة`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `منذ ${diffHr.toLocaleString("ar-EG")} ساعة`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 7) return `منذ ${diffDay.toLocaleString("ar-EG")} أيام`;
 
-    if (!form) return;
-
-    if (guestNameFromUrl && nameInput && !nameInput.value) {
-      nameInput.value = guestNameFromUrl;
-    }
-
-    // إظهار أو إخفاء عدد المرافقين حسب حالة الحضور
-    form.querySelectorAll('input[name="attendance"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (!guestsGroup) return;
-        const attending = form.querySelector('input[name="attendance"]:checked')?.value === "yes";
-        guestsGroup.style.opacity = attending ? "1" : "0.45";
-        const select = document.getElementById("rsvp-guests");
-        if (select) select.disabled = !attending;
-      });
-    });
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = (nameInput.value || "").trim();
-      const attendance = form.querySelector('input[name="attendance"]:checked')?.value || "yes";
-      const guests = document.getElementById("rsvp-guests")?.value || "1";
-      const note = (document.getElementById("rsvp-note")?.value || "").trim();
-
-      if (!name) {
-        window.showToast && window.showToast("من فضلك اكتب اسمك الكريم أولاً 🤍");
-        nameInput.focus();
-        return;
-      }
-
-      const payload = { name, attendance, guests, note, savedAt: new Date().toISOString() };
-      try {
-        localStorage.setItem(STORAGE_KEYS.RSVP, JSON.stringify(payload));
-      } catch (_) {}
-
-      const couple = window.WEDDING_CONFIG.couple;
-      const isAttending = attendance === "yes";
-
-      if (successTitle) {
-        successTitle.textContent = isAttending
-          ? `يسعدنا ويشرفنا حضورك يا ${name}! 🤍`
-          : `شكراً لتواصلك اللطيف يا ${name} 💐`;
-      }
-      if (successDesc) {
-        successDesc.textContent = isAttending
-          ? `تم تسجيل تأكيد حضورك (${guests} ${Number(guests) === 1 ? "شخص" : "أشخاص"}) بكل سرور. يمكنك أيضاً إرسال التأكيد مباشرة للعريس عبر واتساب.`
-          : `نقدر ظروفك ونتمنى لك كل الخير، ودعواتك الغالية تسعد قلوبنا دائماً.`;
-      }
-
-      const waText = isAttending
-        ? `السلام عليكم، معكم *${name}* 🤍\nأؤكد حضوري بكل سرور لحفل زفاف *${couple.groomName} و ${couple.brideName}* 💍✨\nعدد الحضور: ${guests}\n${note ? `ملاحظة: ${note}\n` : ""}بارك الله لكما وبارك عليكما وجمع بينكما في خير!`
-        : `السلام عليكم، معكم *${name}* 💐\nأبارك للعروسين *${couple.groomName} و ${couple.brideName}* وأعتذر عن الحضور لظروف خاصة.\n${note ? `رسالتي لكما: ${note}\n` : ""}ألف مبروك وربنا يتمم على ألف خير 🤍`;
-
-      if (whatsappBtn) {
-        whatsappBtn.href = buildWhatsAppUrl(waText);
-      }
-
-      form.style.display = "none";
-      if (successBox) successBox.classList.add("is-visible");
-
-      if (window.WeddingParticles) {
-        window.WeddingParticles.burstCelebration(window.innerWidth / 2, window.innerHeight * 0.5, 95);
-      }
-      window.showToast && window.showToast("تم تسجيل ردك بنجاح! شكراً لك ✨");
-    });
-
-    if (editBtn) {
-      editBtn.addEventListener("click", () => {
-        if (successBox) successBox.classList.remove("is-visible");
-        form.style.display = "grid";
-      });
-    }
-  }
-
-  /* --------------------------------------------------------------------------
-     2. دفتر التهاني والأمنيات (Guestbook / Wishes Wall)
-     -------------------------------------------------------------------------- */
-  function loadWishes() {
-    const defaults = (window.WEDDING_CONFIG && window.WEDDING_CONFIG.initialWishes) || [];
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHES) || "null");
-      if (Array.isArray(saved) && saved.length > 0) return saved;
-    } catch (_) {}
-    return [...defaults];
-  }
-
-  function saveWishes(wishes) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.WISHES, JSON.stringify(wishes));
-    } catch (_) {}
+      return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+    } catch (_) {
+      return d.toLocaleDateString();
+    }
   }
 
   function loadLikedIds() {
@@ -143,11 +55,30 @@
     } catch (_) {}
   }
 
+  function loadLocalFallbackWishes() {
+    const defaults = (window.WEDDING_CONFIG && window.WEDDING_CONFIG.initialWishes) || [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHES_FALLBACK) || "null");
+      if (Array.isArray(saved) && saved.length > 0) return saved;
+    } catch (_) {}
+    return [...defaults];
+  }
+
+  function saveLocalFallbackWishes(wishes) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.WISHES_FALLBACK, JSON.stringify(wishes));
+    } catch (_) {}
+  }
+
+  /* --------------------------------------------------------------------------
+     1. دفتر التهاني والأمنيات (متصل بقاعدة البيانات الدائمة MongoDB)
+     -------------------------------------------------------------------------- */
   function initWishes(guestNameFromUrl) {
     const listEl = document.getElementById("wishes-list");
     const form = document.getElementById("wish-form");
     const nameInput = document.getElementById("wish-name");
     const msgInput = document.getElementById("wish-message");
+    const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
     const quickChips = document.querySelectorAll("[data-quick-dua]");
 
     if (!listEl || !form) return;
@@ -156,12 +87,33 @@
       nameInput.value = guestNameFromUrl;
     }
 
-    let wishes = loadWishes();
+    let wishes = [];
+    let usingDatabase = false;
     const likedSet = loadLikedIds();
 
+    function renderLoading() {
+      listEl.innerHTML = `
+        <div class="wish-card wish-state-card">
+          <p class="wish-card__text" style="margin-bottom: 0;">🌸 جارٍ تحميل دفتر تهاني العروسين...</p>
+        </div>
+      `;
+    }
+
     function renderWishes() {
+      if (!wishes.length) {
+        listEl.innerHTML = `
+          <div class="wish-card wish-state-card">
+            <p class="wish-card__text" style="margin-bottom: 0;">
+              كونوا أول من يكتب دعوة وتهنئة جميلة تبقى ذكرى دائمة لعمر ودنيا 🤍💐
+            </p>
+          </div>
+        `;
+        return;
+      }
+
       listEl.innerHTML = wishes.map((w) => {
         const isLiked = likedSet.has(w.id);
+        const dateLabel = formatArabicDate(w.createdAt || w.date);
         return `
           <article class="wish-card">
             <span class="wish-card__quote-mark" aria-hidden="true">❝</span>
@@ -169,11 +121,11 @@
             <div class="wish-card__footer">
               <div>
                 <span class="wish-card__author">${escapeHTML(w.name)}</span>
-                <span class="wish-card__date">${escapeHTML(w.date || "الآن")}</span>
+                <span class="wish-card__date">${escapeHTML(dateLabel)}</span>
               </div>
               <button type="button" class="wish-like-btn ${isLiked ? "is-liked" : ""}" data-like-id="${escapeHTML(w.id)}" aria-label="إعجاب بالتهنئة">
                 <span>♥</span>
-                <span>${w.likes || 0}</span>
+                <span>${Number(w.likes || 0).toLocaleString("ar-EG")}</span>
               </button>
             </div>
           </article>
@@ -181,12 +133,16 @@
       }).join("");
 
       listEl.querySelectorAll("[data-like-id]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const id = btn.getAttribute("data-like-id");
           const item = wishes.find((x) => x.id === id);
           if (!item) return;
 
-          if (likedSet.has(id)) {
+          const alreadyLiked = likedSet.has(id);
+          const delta = alreadyLiked ? -1 : 1;
+
+          // تحديث فوري سلس للواجهة
+          if (alreadyLiked) {
             likedSet.delete(id);
             item.likes = Math.max(0, (item.likes || 1) - 1);
           } else {
@@ -194,10 +150,55 @@
             item.likes = (item.likes || 0) + 1;
           }
           saveLikedIds(likedSet);
-          saveWishes(wishes);
           renderWishes();
+
+          if (usingDatabase) {
+            try {
+              const res = await fetch(API_ENDPOINT, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id, delta })
+              });
+              const data = await res.json();
+              if (res.ok && data.ok && data.wish) {
+                item.likes = data.wish.likes;
+                renderWishes();
+              }
+            } catch (err) {
+              console.error("Failed to sync like:", err);
+            }
+          } else {
+            saveLocalFallbackWishes(wishes);
+          }
         });
       });
+    }
+
+    async function fetchWishesFromServer() {
+      if (!isRemoteHttp) {
+        usingDatabase = false;
+        wishes = loadLocalFallbackWishes();
+        renderWishes();
+        return;
+      }
+
+      renderLoading();
+      try {
+        const res = await fetch(API_ENDPOINT, { cache: "no-store" });
+        const data = await res.json();
+        if (res.ok && data.ok && Array.isArray(data.wishes)) {
+          usingDatabase = true;
+          wishes = data.wishes;
+          renderWishes();
+          return;
+        }
+        throw new Error(data.error || "API returned non-OK");
+      } catch (err) {
+        console.error("Falling back to local wishes:", err);
+        usingDatabase = false;
+        wishes = loadLocalFallbackWishes();
+        renderWishes();
+      }
     }
 
     quickChips.forEach((chip) => {
@@ -208,42 +209,79 @@
       });
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = (nameInput.value || "").trim();
       const message = (msgInput.value || "").trim();
 
-      if (!name || !message) {
+      if (name.length < 2 || message.length < 2) {
         window.showToast && window.showToast("اكتب اسمك وتهنئتك الجميلة للعروسين 🤍");
         return;
       }
 
-      const newWish = {
-        id: "w-" + Date.now(),
-        name,
-        message,
-        date: "الآن",
-        likes: 1
-      };
-
-      wishes.unshift(newWish);
-      likedSet.add(newWish.id);
-      saveWishes(wishes);
-      saveLikedIds(likedSet);
-      renderWishes();
-
-      msgInput.value = "";
-      if (window.WeddingParticles) {
-        window.WeddingParticles.burstCelebration(window.innerWidth / 2, window.innerHeight * 0.55, 60);
+      const originalBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "جارٍ حفظ التهنئة... 🌸";
       }
-      window.showToast && window.showToast("أُضيفت تهنئتك إلى دفتر العروسين بكل محبة 💐");
+
+      try {
+        if (isRemoteHttp) {
+          const res = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, message })
+          });
+          const data = await res.json();
+
+          if (!res.ok || !data.ok || !data.wish) {
+            throw new Error(data.error || "تعذّر حفظ التهنئة");
+          }
+
+          usingDatabase = true;
+          wishes.unshift(data.wish);
+          renderWishes();
+          msgInput.value = "";
+
+          if (window.WeddingParticles) {
+            window.WeddingParticles.burstCelebration(window.innerWidth / 2, window.innerHeight * 0.55, 75);
+          }
+          window.showToast && window.showToast("تم حفظ تهنئتك للأبد في دفتر العروسين 💐🤍");
+        } else {
+          // وضع الملف المحلي بدون سيرفر
+          const newWish = {
+            id: "local-" + Date.now(),
+            name,
+            message,
+            createdAt: new Date().toISOString(),
+            likes: 0
+          };
+          wishes.unshift(newWish);
+          saveLocalFallbackWishes(wishes);
+          renderWishes();
+          msgInput.value = "";
+
+          if (window.WeddingParticles) {
+            window.WeddingParticles.burstCelebration(window.innerWidth / 2, window.innerHeight * 0.55, 70);
+          }
+          window.showToast && window.showToast("أُضيفت تهنئتك بكل محبة 💐");
+        }
+      } catch (err) {
+        console.error("Failed to submit wish:", err);
+        window.showToast && window.showToast(err.message || "حدث خطأ مؤقت، يرجى المحاولة مرة أخرى");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
 
-    renderWishes();
+    fetchWishesFromServer();
   }
 
   /* --------------------------------------------------------------------------
-     3. صانع رابط الدعوة الخاصة باسم كل ضيف (?guest=...)
+     2. صانع رابط الدعوة الخاصة باسم كل ضيف (?guest=...)
      -------------------------------------------------------------------------- */
   function initGuestLinkModal() {
     const modal = document.getElementById("guest-link-modal");
@@ -316,7 +354,7 @@
   }
 
   window.WeddingInteractive = {
-    initRSVP,
+    initRSVP: function () {},
     initWishes,
     initGuestLinkModal
   };

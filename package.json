@@ -1,0 +1,13 @@
+{
+  "name": "marriage-invitation-omar-donia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Luxury Arabic Wedding Invitation with MongoDB Atlas Backend on Vercel",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mongodb": "^6.15.0"
+  }
+}
