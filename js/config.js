@@ -53,10 +53,11 @@ window.WEDDING_CONFIG = {
   },
 
   // 5. إعدادات الموسيقى الهادئة
-  // يمكنك وضع ملف MP3 خاص بك باسم wedding-music.mp3 داخل مجلد assets/audio/
-  // وإذا لم يوجد الملف، ستعمل تلقائياً مقطوعة رومانسية هادئة مدمجة بالبرمجة!
+  // إذا أضفت ملف MP3 خاص بك داخل مجلد assets/audio/ باسم wedding-music.mp3
+  // غيّر السطر التالي إلى: customAudioPath: "assets/audio/wedding-music.mp3",
+  // وبدون ملف خارجي تعمل تلقائياً المعزوفة الرومانسية الهادئة المدمجة!
   music: {
-    customAudioPath: "assets/audio/wedding-music.mp3",
+    customAudioPath: "",
     trackTitle: "لحن ليلة العمر — موسيقى هادئة",
     volume: 0.45,
     autoPlayOnOpen: true
