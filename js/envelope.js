@@ -41,16 +41,19 @@
       window.WeddingParticles.burstCelebration(originX, originY, 68);
     }
 
-    // 3. التسلسل السينمائي لفتح الظرف
+    // 3. التسلسل السينمائي لفتح الظرف (كسر الشمع وفك الشريط -> فتح الغطاء 3D -> خروج البطاقة -> الكشف)
+    const envelopeEl = splash.querySelector(".envelope");
+    if (envelopeEl) envelopeEl.classList.remove("is-idle");
+
     splash.classList.add("is-breaking");
 
     setTimeout(() => {
       splash.classList.add("is-opening");
-    }, 340);
+    }, 440);
 
     setTimeout(() => {
       splash.classList.add("is-card-rising");
-    }, 920);
+    }, 1050);
 
     setTimeout(() => {
       splash.classList.add("is-revealed");
@@ -58,12 +61,12 @@
       window.scrollTo({ top: 0, behavior: "instant" });
 
       if (window.WeddingParticles) {
-        window.WeddingParticles.burstCelebration(window.innerWidth / 2, window.innerHeight * 0.35, 85);
+        window.WeddingParticles.burstCelebration(window.innerWidth / 2, window.innerHeight * 0.35, 95);
       }
 
       // تفعيل حركات الكشف للعناصر المرئية في الهيرو
       document.dispatchEvent(new CustomEvent("wedding:envelope-opened"));
-    }, 2050);
+    }, 2250);
   }
 
   function replayEnvelope() {
@@ -71,6 +74,12 @@
     if (!splash) return;
     isOpening = false;
     splash.classList.remove("is-breaking", "is-opening", "is-card-rising", "is-revealed");
+    const envelopeEl = splash.querySelector(".envelope");
+    if (envelopeEl) {
+      envelopeEl.style.removeProperty("--env-rx");
+      envelopeEl.style.removeProperty("--env-ry");
+      envelopeEl.classList.add("is-idle");
+    }
     document.body.classList.add("is-locked");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }

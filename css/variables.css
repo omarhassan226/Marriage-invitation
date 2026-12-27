@@ -1,59 +1,88 @@
 /* ==========================================================================
-   المتغيرات اللونية والخطوط — هوية الزفاف الملكي الفاخر
+   المتغيرات اللونية والفيزيائية — إصدار الحفر الملكي ثلاثي الأبعاد
    ========================================================================== */
 
 :root {
-  /* لوحة الألوان العاجية والذهبية الدافئة */
-  --bg-ivory: #FAF6F0;
-  --bg-ivory-soft: #FCF9F4;
-  --bg-cream: #F3EADF;
-  --bg-champagne: #EBE0CF;
-  --bg-card: rgba(255, 253, 249, 0.86);
-  --bg-glass: rgba(250, 246, 240, 0.78);
+  /* خامات الورق القطني والمخمل الفاخر */
+  --bg-ivory: #F8F3EA;
+  --bg-ivory-soft: #FCF9F3;
+  --bg-cream: #EFE5D6;
+  --bg-champagne: #E5D6BF;
+  --bg-card: linear-gradient(160deg, rgba(255, 253, 249, 0.96) 0%, rgba(246, 238, 224, 0.92) 100%);
+  --bg-velvet-deep: #1A110E;
+  --bg-velvet-mid: #2C1D18;
+  --bg-velvet-warm: #3E2820;
 
-  /* درجات الذهبي الملكي */
-  --gold-primary: #C29648;
-  --gold-bright: #DFBE7B;
-  --gold-soft: #EBD8AE;
-  --gold-deep: #8C6726;
-  --gold-gradient: linear-gradient(135deg, #9C742E 0%, #E7CE90 48%, #B28637 100%);
-  --gold-shimmer: linear-gradient(110deg, #9F7730 15%, #F2DFAC 45%, #FFF4D4 50%, #DFBE7B 55%, #9F7730 85%);
+  /* ذهب مصبوب ومحفور متعدد الدرجات */
+  --gold-primary: #C69845;
+  --gold-bright: #F0D694;
+  --gold-specular: #FFF7DC;
+  --gold-soft: #EAD6A8;
+  --gold-deep: #855E1E;
+  --gold-bronze: #5E4011;
+  --gold-gradient: linear-gradient(135deg, #7D581B 0%, #C99C4A 26%, #F8E5B0 50%, #C29340 74%, #7A5418 100%);
+  --gold-foil-vertical: linear-gradient(180deg, #FFF5D4 0%, #DFB968 38%, #A6792A 72%, #F0D58F 100%);
+  --gold-shimmer: linear-gradient(110deg, #8B6420 12%, #DFBC6E 36%, #FFF8DE 50%, #D9B15E 64%, #8B6420 88%);
 
-  /* درجات الختم الشمعي والورد */
-  --burgundy: #7A2434;
-  --burgundy-light: #9B3649;
-  --burgundy-deep: #4A121D;
-  --blush: #E7C4BF;
-  --blush-soft: #F6E6E3;
-  --sage: #7E8E76;
+  /* شمع ملكي وحرير عنابي وورد ناعم */
+  --burgundy: #7D1F30;
+  --burgundy-bright: #A83247;
+  --burgundy-deep: #430C17;
+  --blush: #E6C1BB;
+  --blush-soft: #F7E8E4;
+  --sage: #73856A;
 
-  /* ألوان النصوص */
-  --ink-dark: #2A1F1A;
-  --ink-body: #4E3E36;
-  --ink-muted: #847063;
-  --ink-light: #FFFDF9;
+  /* ألوان النصوص والحفر الغائر */
+  --ink-dark: #261B16;
+  --ink-body: #4A3A32;
+  --ink-muted: #7F6B5E;
+  --ink-light: #FFFDF8;
 
-  /* الخطوط العربية والزخرفية */
+  /* نسيج ورق قطني حقيقي (SVG Noise Texture) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E");
+
+  /* زخرفة داماسك عربية ذهبية لبطانة الظرف */
+  --damask-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FFF5D6' stroke-opacity='0.22' stroke-width='0.9'%3E%3Cpath d='M28 4 L34 22 L52 28 L34 34 L28 52 L22 34 L4 28 L22 22 Z'/%3E%3Ccircle cx='28' cy='28' r='4.5'/%3E%3Cpath d='M0 0 L8 8 M56 0 L48 8 M0 56 L8 48 M56 56 L48 48'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* الخطوط العربية الفاخرة */
   --font-calligraphy: 'Aref Ruqaa', 'Amiri', serif;
   --font-serif: 'Amiri', Georgia, serif;
   --font-sans: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
   --font-latin: 'Cormorant Garamond', Georgia, serif;
 
-  /* الظلال الفاخرة */
-  --shadow-soft: 0 10px 35px rgba(42, 31, 26, 0.06);
-  --shadow-card: 0 18px 50px rgba(68, 48, 30, 0.09);
-  --shadow-gold: 0 12px 32px rgba(194, 150, 72, 0.24);
-  --shadow-envelope: 0 30px 70px rgba(42, 26, 18, 0.22), 0 8px 24px rgba(138, 102, 42, 0.14);
+  /* ظلال ثلاثية الأبعاد واقعية متعددة الطبقات (Ambient Occlusion + Contact Shadow) */
+  --shadow-soft:
+    0 2px 4px rgba(42, 26, 16, 0.05),
+    0 12px 32px rgba(42, 26, 16, 0.08);
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 -1px 0 rgba(140, 100, 36, 0.22) inset,
+    0 4px 10px rgba(42, 26, 16, 0.08),
+    0 22px 54px rgba(48, 32, 18, 0.14);
+  --shadow-gold:
+    0 1px 0 rgba(255, 249, 224, 0.65) inset,
+    0 -2px 4px rgba(102, 68, 16, 0.35) inset,
+    0 12px 28px rgba(148, 104, 30, 0.32),
+    0 4px 10px rgba(68, 44, 10, 0.2);
+  --shadow-engraved-box:
+    inset 0 2px 6px rgba(96, 68, 28, 0.14),
+    inset 0 -1px 0 rgba(255, 253, 248, 0.9),
+    0 1px 0 rgba(255, 253, 248, 0.8);
+  --shadow-envelope-3d:
+    0 45px 95px rgba(8, 4, 2, 0.72),
+    0 18px 36px rgba(12, 6, 3, 0.48),
+    0 0 80px rgba(218, 174, 88, 0.18);
 
-  /* الحدود والزوايا */
-  --border-gold: 1px solid rgba(194, 150, 72, 0.34);
-  --border-gold-strong: 1.5px solid rgba(194, 150, 72, 0.6);
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
-  --radius-arch: 240px 240px 20px 20px;
+  /* الحدود المجسمة */
+  --border-gold: 1px solid rgba(198, 152, 69, 0.42);
+  --border-gold-strong: 1.5px solid rgba(198, 152, 69, 0.68);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --radius-arch: 250px 250px 22px 22px;
 
-  /* التوقيتات */
+  /* منحنيات الحركة */
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 }

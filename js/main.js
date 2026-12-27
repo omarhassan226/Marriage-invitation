@@ -127,7 +127,7 @@
       timelineEl.innerHTML = cfg.story.map((item, idx) => `
         <div class="timeline-item reveal ${idx % 2 === 0 ? "reveal--right" : "reveal--left"}">
           <div class="timeline-node" aria-hidden="true">${ICONS[item.icon] || ICONS.heart}</div>
-          <div class="timeline-card">
+          <div class="timeline-card" data-tilt data-tilt-max="6">
             <span class="timeline-card__date">${escapeText(item.date)}</span>
             <h3 class="timeline-card__title">${escapeText(item.title)}</h3>
             <p class="timeline-card__text">${escapeText(item.text)}</p>
@@ -140,7 +140,7 @@
     const scheduleEl = document.getElementById("schedule-grid");
     if (scheduleEl && Array.isArray(cfg.schedule)) {
       scheduleEl.innerHTML = cfg.schedule.map((item, idx) => `
-        <article class="schedule-card reveal reveal-delay-${(idx % 4) + 1}">
+        <article class="schedule-card reveal reveal-delay-${(idx % 4) + 1}" data-tilt data-tilt-max="7">
           <div class="schedule-card__icon" aria-hidden="true">${ICONS[item.icon] || ICONS.sparkle}</div>
           <span class="schedule-card__time">${escapeText(item.time)}</span>
           <h3 class="schedule-card__title">${escapeText(item.title)}</h3>
@@ -149,16 +149,18 @@
       `).join("");
     }
 
-    // بناء ألبوم الصور
+    // بناء ألبوم الصور بإطارات متحفية ثلاثية الأبعاد
     const galleryEl = document.getElementById("gallery-grid");
     if (galleryEl && Array.isArray(cfg.gallery)) {
       galleryEl.innerHTML = cfg.gallery.map((photo, idx) => `
-        <figure class="gallery-item reveal reveal--scale reveal-delay-${(idx % 2) + 1}" data-gallery-index="${idx}" tabindex="0" role="button" aria-label="عرض الصورة: ${escapeText(photo.caption)}">
-          <img src="${escapeText(photo.src)}" alt="${escapeText(photo.caption)}" loading="lazy" />
-          <figcaption class="gallery-item__overlay">
-            <span class="gallery-item__sub">${escapeText(photo.subtitle || "")}</span>
-            <span class="gallery-item__caption">${escapeText(photo.caption)}</span>
-          </figcaption>
+        <figure class="gallery-item reveal reveal--scale reveal-delay-${(idx % 2) + 1}" data-gallery-index="${idx}" data-tilt data-tilt-max="6" tabindex="0" role="button" aria-label="عرض الصورة: ${escapeText(photo.caption)}">
+          <div class="gallery-item__inner">
+            <img src="${escapeText(photo.src)}" alt="${escapeText(photo.caption)}" loading="lazy" />
+            <figcaption class="gallery-item__overlay">
+              <span class="gallery-item__sub">${escapeText(photo.subtitle || "")}</span>
+              <span class="gallery-item__caption">${escapeText(photo.caption)}</span>
+            </figcaption>
+          </div>
         </figure>
       `).join("");
     }
@@ -205,7 +207,14 @@
       dEl.textContent = pad(days);
       hEl.textContent = pad(hours);
       mEl.textContent = pad(minutes);
-      sEl.textContent = pad(seconds);
+
+      const newSec = pad(seconds);
+      if (sEl.textContent !== newSec) {
+        sEl.textContent = newSec;
+        sEl.classList.remove("is-ticking");
+        void sEl.offsetWidth;
+        sEl.classList.add("is-ticking");
+      }
     }
 
     tick();
@@ -374,6 +383,7 @@
 
     if (window.WeddingEnvelope) window.WeddingEnvelope.initEnvelope();
     if (window.WeddingParticles) window.WeddingParticles.initAmbientPetals();
+    if (window.Wedding3D) window.Wedding3D.init();
     if (window.WeddingInteractive) {
       window.WeddingInteractive.initRSVP(guestName);
       window.WeddingInteractive.initWishes(guestName);
