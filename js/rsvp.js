@@ -11,7 +11,10 @@
     LIKED: "wedding_luxury_liked_v1"
   };
 
-  const API_ENDPOINT = "/api/wishes";
+  const isLiveServer =
+    (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+    window.location.port === "5500";
+  const API_ENDPOINT = isLiveServer ? "http://localhost:3000/api/wishes" : "/api/wishes";
   const isRemoteHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
 
   function escapeHTML(str) {
