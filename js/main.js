@@ -56,6 +56,8 @@
     setText("splash-bismillah", couple.bismillah);
     setText("envelope-names", couplePair);
     setText("envelope-date", `${event.displayDay} — ${event.displayDate}`);
+    setText("flap-names", couplePair);
+    setText("flap-date", event.numericDate || "31.03.2027");
     setText("wax-seal-monogram", couple.monogramArabic);
 
     const splashGuestEl = document.getElementById("splash-guest-badge");
@@ -71,7 +73,7 @@
       }
     } else {
       if (splashGuestEl) {
-        splashGuestEl.innerHTML = `<span>دعوة خاصة لحضور <strong>حفل زفافنا</strong></span>`;
+        splashGuestEl.innerHTML = `<span>بكل الحب والسعادة، ندعوكم لتشاركونا <strong>فرحتنا</strong></span>`;
       }
       if (heroGuestEl) {
         heroGuestEl.hidden = true;
