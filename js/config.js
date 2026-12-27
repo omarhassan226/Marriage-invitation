@@ -9,9 +9,9 @@ window.WEDDING_CONFIG = {
   // 1. بيانات العروسين
   couple: {
     groomName: "عمر",
-    brideName: "سلمى",
-    monogramArabic: "ع & س",
-    monogramLatin: "O & S",
+    brideName: "دنيا",
+    monogramArabic: "ع & د",
+    monogramLatin: "O & D",
     bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     quranVerse: "﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾",
     quranSurah: "سورة الروم — آية ٢١",
@@ -29,7 +29,7 @@ window.WEDDING_CONFIG = {
     displayDate: "١٨ يونيو ٢٠٢٧",
     displayHijri: "١٣ محرم ١٤٤٩ هـ",
     displayTime: "السابعة مساءً (٧:٠٠ م)",
-    calendarTitle: "حفل زفاف عمر وسلمى 💍",
+    calendarTitle: "حفل زفاف عمر ودنيا 💍",
     calendarDescription: "يسعدنا حضوركم ومشاركتكم فرحتنا في ليلة العمر."
   },
 
@@ -66,7 +66,7 @@ window.WEDDING_CONFIG = {
   // يمكنك استبدالها بصورتكم الحقيقية (مثال: "assets/images/my-photo.jpg")
   heroImage: {
     src: "assets/images/couple-hero.svg",
-    alt: "صورة العروسين عمر وسلمى"
+    alt: "صورة العروسين عمر ودنيا"
   },
 
   // 7. حكايتنا (محطات قصة الحب)
@@ -167,7 +167,7 @@ window.WEDDING_CONFIG = {
     {
       id: "w-2",
       name: "سارة — صديقة العروس",
-      message: "فرحتي بيكم لا توصف يا سلمى وعمر، ربنا يملأ بيتكم سعادة وهنا ويبعد عنكم كل شر، متحمسة جداً للفرح! 💐💍",
+      message: "فرحتي بيكم لا توصف يا دنيا وعمر، ربنا يملأ بيتكم سعادة وهنا ويبعد عنكم كل شر، متحمسة جداً للفرح! 💐💍",
       date: "منذ يوم",
       likes: 9
     },
