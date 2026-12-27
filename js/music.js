@@ -52,17 +52,35 @@
       audio.src = config.customAudioPath;
       audio.loop = true;
       audio.preload = "auto";
-      audio.volume = config.volume || 0.45;
+      audio.volume = 0;
 
-      audio.addEventListener("canplaythrough", () => {
-        this.usingCustomAudio = true;
-        this.customAudio = audio;
-      }, { once: true });
+      this.customAudio = audio;
+      this.usingCustomAudio = true;
 
       audio.addEventListener("error", () => {
         this.usingCustomAudio = false;
         this.customAudio = null;
       }, { once: true });
+    }
+
+    _fadeAudioTo(targetVol, durationMs = 1100) {
+      if (!this.customAudio) return;
+      clearInterval(this._fadeTimer);
+      const steps = 24;
+      const stepTime = Math.max(20, Math.floor(durationMs / steps));
+      const startVol = this.customAudio.volume;
+      const diff = targetVol - startVol;
+      let i = 0;
+      this._fadeTimer = setInterval(() => {
+        i += 1;
+        if (!this.customAudio) {
+          clearInterval(this._fadeTimer);
+          return;
+        }
+        const next = Math.max(0, Math.min(1, startVol + (diff * i) / steps));
+        this.customAudio.volume = next;
+        if (i >= steps) clearInterval(this._fadeTimer);
+      }, stepTime);
     }
 
     _ensureContext() {
@@ -160,10 +178,19 @@
       this.isPlaying = true;
 
       if (this.usingCustomAudio && this.customAudio) {
-        this.customAudio.play().catch(() => {
-          this.usingCustomAudio = false;
-          this._startSynth();
-        });
+        const targetVolume = typeof config.volume === "number" ? config.volume : 0.6;
+        this.customAudio.volume = 0.02;
+        const playPromise = this.customAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => this._fadeAudioTo(targetVolume, 1200))
+            .catch(() => {
+              this.usingCustomAudio = false;
+              this._startSynth();
+            });
+        } else {
+          this._fadeAudioTo(targetVolume, 1200);
+        }
       } else {
         this._startSynth();
       }
@@ -188,6 +215,7 @@
       if (!this.isPlaying) return;
       this.isPlaying = false;
 
+      clearInterval(this._fadeTimer);
       if (this.customAudio) {
         this.customAudio.pause();
       }

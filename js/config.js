@@ -47,13 +47,11 @@ window.WEDDING_CONFIG = {
     enabled: true
   },
 
-  // 5. إعدادات الموسيقى الهادئة
-  // إذا أضفت ملف MP3 خاص بك داخل assets/audio/ باسم wedding-music.mp3
-  // غيّر السطر التالي إلى: customAudioPath: "assets/audio/wedding-music.mp3",
+  // 5. إعدادات الموسيقى الهادئة والمؤثرة
   music: {
-    customAudioPath: "",
-    trackTitle: "لحن الفرح — موسيقى هادئة",
-    volume: 0.45,
+    customAudioPath: "assets/audio/wedding-music.mp3",
+    trackTitle: "موسيقى الزفاف — ألف الصلاة والسلام",
+    volume: 0.6,
     autoPlayOnOpen: true
   },
 

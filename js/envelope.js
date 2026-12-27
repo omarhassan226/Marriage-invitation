@@ -27,12 +27,11 @@
       originY = event.clientY;
     }
 
-    // 1. صوت الرنين وتشغيل الموسيقى الهادئة تلقائياً
+    // 1. تشغيل موسيقى الزفاف مباشرة داخل حدث الضغط (لضمان العمل 100% على آيفون وأندرويد)
     if (window.WeddingMusic) {
-      window.WeddingMusic.playOpenChime();
       const autoPlay = !(window.WEDDING_CONFIG && window.WEDDING_CONFIG.music && window.WEDDING_CONFIG.music.autoPlayOnOpen === false);
       if (autoPlay) {
-        setTimeout(() => window.WeddingMusic.start(), 320);
+        window.WeddingMusic.start();
       }
     }
 
