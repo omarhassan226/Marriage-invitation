@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+  <defs>
+    <linearGradient id="tulipBlush" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5F3"/>
+      <stop offset="45%" stop-color="#F5BCC0"/>
+      <stop offset="100%" stop-color="#CF7A86"/>
+    </linearGradient>
+    <linearGradient id="tulipCream" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FAF0DC"/>
+      <stop offset="100%" stop-color="#DFC498"/>
+    </linearGradient>
+    <radialGradient id="hydPetal" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#EDF2F8"/>
+      <stop offset="100%" stop-color="#CFD9E8"/>
+    </radialGradient>
+    <linearGradient id="tulipLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9EB192"/>
+      <stop offset="100%" stop-color="#607556"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping Tulip Leaves -->
+  <path d="M 24 24 C 95 45 182 92 262 156 C 192 128 118 92 24 24 Z" fill="url(#tulipLeaf)" opacity="0.82"/>
+  <path d="M 24 24 C 52 108 82 194 128 284 C 96 206 66 124 24 24 Z" fill="url(#tulipLeaf)" opacity="0.78"/>
+  <path d="M 38 42 C 138 20 238 22 332 46 C 242 48 148 54 38 42 Z" fill="url(#tulipLeaf)" opacity="0.7"/>
+  <path d="M 42 38 C 20 138 22 238 46 332 C 48 242 54 148 42 38 Z" fill="url(#tulipLeaf)" opacity="0.7"/>
+
+  <!-- Fluffy White & Soft Periwinkle Hydrangea Cluster (الهيدرانجيا) -->
+  <g transform="translate(88 88)">
+    <!-- Multiple 4-petal hydrangea florets -->
+    <g transform="translate(-26 -16)">
+      <circle cx="0" cy="-10" r="10" fill="url(#hydPetal)"/><circle cx="10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="10" r="10" fill="url(#hydPetal)"/><circle cx="-10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="0" r="3" fill="#DFBE74"/>
+    </g>
+    <g transform="translate(12 -24)">
+      <circle cx="0" cy="-10" r="10" fill="url(#hydPetal)"/><circle cx="10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="10" r="10" fill="url(#hydPetal)"/><circle cx="-10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="0" r="3" fill="#DFBE74"/>
+    </g>
+    <g transform="translate(24 12)">
+      <circle cx="0" cy="-10" r="10" fill="url(#hydPetal)"/><circle cx="10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="10" r="10" fill="url(#hydPetal)"/><circle cx="-10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="0" r="3" fill="#DFBE74"/>
+    </g>
+    <g transform="translate(-16 24)">
+      <circle cx="0" cy="-10" r="10" fill="url(#hydPetal)"/><circle cx="10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="10" r="10" fill="url(#hydPetal)"/><circle cx="-10" cy="0" r="10" fill="url(#hydPetal)"/>
+      <circle cx="0" cy="0" r="3" fill="#DFBE74"/>
+    </g>
+    <g transform="translate(0 0)">
+      <circle cx="0" cy="-11" r="11" fill="#FFFFFF" opacity="0.96"/><circle cx="11" cy="0" r="11" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="0" cy="11" r="11" fill="#FFFFFF" opacity="0.96"/><circle cx="-11" cy="0" r="11" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="0" cy="0" r="3.5" fill="#E4C16E"/>
+    </g>
+  </g>
+
+  <!-- Romantic Blush Tulip 1 (Horizontal Reach) -->
+  <g transform="translate(206 72) rotate(72)">
+    <path d="M 0 36 C -22 24 -26 -8 -16 -32 C -6 -18 6 -18 16 -32 C 26 -8 22 24 0 36 Z" fill="url(#tulipBlush)"/>
+    <path d="M 0 34 C -12 18 -14 -12 0 -36 C 14 -12 12 18 0 34 Z" fill="#FBE1E3" opacity="0.72"/>
+  </g>
+
+  <!-- Cream Champagne Tulip 2 (Diagonal) -->
+  <g transform="translate(184 168) rotate(130)">
+    <path d="M 0 34 C -20 22 -24 -6 -14 -28 C -4 -16 4 -16 14 -28 C 24 -6 20 22 0 34 Z" fill="url(#tulipCream)" stroke="#DFC498" stroke-width="0.8"/>
+    <path d="M 0 32 C -10 16 -12 -10 0 -32 C 12 -10 10 16 0 32 Z" fill="#FFFFFF" opacity="0.78"/>
+  </g>
+
+  <!-- Romantic Blush Tulip 3 (Vertical Reach) -->
+  <g transform="translate(74 214) rotate(168)">
+    <path d="M 0 36 C -22 24 -26 -8 -16 -32 C -6 -18 6 -18 16 -32 C 26 -8 22 24 0 36 Z" fill="url(#tulipBlush)"/>
+    <path d="M 0 34 C -12 18 -14 -12 0 -36 C 14 -12 12 18 0 34 Z" fill="#FBE1E3" opacity="0.72"/>
+  </g>
+
+  <!-- Baby's Breath & Golden Sparkle Sprigs (الجبسوفيلا) -->
+  <g stroke="#C89E4F" stroke-width="1" opacity="0.65">
+    <path d="M 225 76 Q 275 84 316 98"/>
+    <path d="M 78 230 Q 86 280 98 320"/>
+  </g>
+  <g fill="#FFFDF8" stroke="#DFC07A" stroke-width="0.9">
+    <circle cx="272" cy="84" r="5"/><circle cx="290" cy="76" r="4"/><circle cx="304" cy="92" r="4.5"/><circle cx="320" cy="100" r="3.5"/>
+    <circle cx="84" cy="274" r="5"/><circle cx="74" cy="292" r="4"/><circle cx="92" cy="306" r="4.5"/><circle cx="102" cy="322" r="3.5"/>
+    <circle cx="152" cy="128" r="4"/><circle cx="132" cy="152" r="3.5"/>
+  </g>
+</svg>

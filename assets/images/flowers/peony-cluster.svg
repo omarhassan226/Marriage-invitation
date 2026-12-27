@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+  <defs>
+    <radialGradient id="peonyPink" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#FFF9F8"/>
+      <stop offset="38%" stop-color="#F7C9CF"/>
+      <stop offset="78%" stop-color="#E598A3"/>
+      <stop offset="100%" stop-color="#C86D7C"/>
+    </radialGradient>
+    <radialGradient id="peonyPeach" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="45%" stop-color="#FBDAC9"/>
+      <stop offset="82%" stop-color="#EAB39C"/>
+      <stop offset="100%" stop-color="#D18A70"/>
+    </radialGradient>
+    <radialGradient id="peonyCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE69D"/>
+      <stop offset="55%" stop-color="#DFB154"/>
+      <stop offset="100%" stop-color="#B77832"/>
+    </radialGradient>
+    <linearGradient id="oliveLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B5C3A8"/>
+      <stop offset="55%" stop-color="#7F9272"/>
+      <stop offset="100%" stop-color="#56684C"/>
+    </linearGradient>
+    <linearGradient id="goldStem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DB9C"/>
+      <stop offset="100%" stop-color="#B08434"/>
+    </linearGradient>
+    <filter id="peonySoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Soft blush watercolor aura -->
+  <circle cx="115" cy="115" r="108" fill="#F8D8DC" opacity="0.24" filter="url(#peonySoft)"/>
+  <circle cx="220" cy="78" r="68" fill="#FBE4D6" opacity="0.22" filter="url(#peonySoft)"/>
+
+  <!-- Sweeping stems & olive branches -->
+  <path d="M 18 18 Q 145 36 355 58" stroke="url(#goldStem)" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M 18 18 Q 36 155 58 355" stroke="url(#goldStem)" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M 48 48 Q 175 96 292 150" stroke="url(#oliveLeaf)" stroke-width="1.6" opacity="0.65"/>
+
+  <!-- Narrow graceful olive leaves -->
+  <g fill="url(#oliveLeaf)" opacity="0.86">
+    <path d="M 190 42 C 218 16 254 18 264 38 C 236 52 208 54 190 42 Z"/>
+    <path d="M 248 52 C 282 32 318 38 326 56 C 296 68 266 66 248 52 Z" opacity="0.8"/>
+    <path d="M 218 96 C 250 86 282 104 282 126 C 252 128 228 116 218 96 Z" opacity="0.78"/>
+    <path d="M 42 192 C 16 220 18 256 38 266 C 52 238 54 210 42 192 Z"/>
+    <path d="M 54 252 C 34 284 40 320 58 328 C 70 298 68 268 54 252 Z" opacity="0.8"/>
+    <path d="M 96 222 C 86 254 104 286 126 286 C 128 256 116 232 96 222 Z" opacity="0.75"/>
+    <path d="M 122 122 C 166 96 212 132 198 176 C 158 182 126 156 122 122 Z" opacity="0.68"/>
+  </g>
+
+  <!-- Large Ruffled Pink Peony (Main Centerpiece) -->
+  <g transform="translate(96 96)">
+    <!-- Outer ruffled petals -->
+    <path d="M 0 -54 C 24 -58 42 -42 36 -18 C 18 -8 -18 -8 -36 -18 C -42 -42 -24 -58 0 -54 Z" fill="url(#peonyPink)" opacity="0.92"/>
+    <path d="M 52 -10 C 60 14 44 38 20 34 C 8 16 8 -16 20 -34 C 44 -38 60 -18 52 -10 Z" fill="url(#peonyPink)" opacity="0.92"/>
+    <path d="M 14 54 C -10 62 -36 46 -32 22 C -14 10 14 10 32 22 C 36 46 22 60 14 54 Z" fill="url(#peonyPink)" opacity="0.92"/>
+    <path d="M -52 10 C -60 -14 -44 -38 -20 -34 C -8 -16 -8 16 -20 34 C -44 38 -60 18 -52 10 Z" fill="url(#peonyPink)" opacity="0.92"/>
+    <!-- Mid ruffled layer -->
+    <circle cx="-16" cy="-16" r="24" fill="url(#peonyPink)" opacity="0.86"/>
+    <circle cx="18" cy="-14" r="23" fill="url(#peonyPink)" opacity="0.86"/>
+    <circle cx="16" cy="18" r="23" fill="url(#peonyPink)" opacity="0.86"/>
+    <circle cx="-18" cy="16" r="24" fill="url(#peonyPink)" opacity="0.86"/>
+    <!-- Inner cup petals -->
+    <ellipse cx="0" cy="-10" rx="18" ry="14" fill="#FFF2F4" opacity="0.8"/>
+    <ellipse cx="10" cy="6" rx="16" ry="14" fill="#FBE0E4" opacity="0.85"/>
+    <ellipse cx="-10" cy="6" rx="16" ry="14" fill="#FBE0E4" opacity="0.85"/>
+    <!-- Golden stamens crown -->
+    <circle cx="0" cy="0" r="11" fill="url(#peonyCenter)"/>
+    <g fill="#FFF4C6">
+      <circle cx="-4" cy="-4" r="1.8"/><circle cx="4" cy="-3" r="1.8"/>
+      <circle cx="0" cy="4" r="1.8"/><circle cx="-6" cy="2" r="1.5"/>
+      <circle cx="6" cy="3" r="1.5"/><circle cx="1" cy="-6" r="1.4"/>
+    </g>
+  </g>
+
+  <!-- Peach Peony Blossom (Top Right) -->
+  <g transform="translate(184 74) scale(0.72)">
+    <circle cx="0" cy="-24" r="26" fill="url(#peonyPeach)" opacity="0.92"/>
+    <circle cx="24" cy="-4" r="24" fill="url(#peonyPeach)" opacity="0.92"/>
+    <circle cx="14" cy="22" r="25" fill="url(#peonyPeach)" opacity="0.9"/>
+    <circle cx="-18" cy="20" r="24" fill="url(#peonyPeach)" opacity="0.9"/>
+    <circle cx="-24" cy="-6" r="24" fill="url(#peonyPeach)" opacity="0.92"/>
+    <circle cx="0" cy="0" r="20" fill="#FFF3EB" opacity="0.85"/>
+    <circle cx="0" cy="0" r="9" fill="url(#peonyCenter)"/>
+  </g>
+
+  <!-- Peach Peony Blossom (Bottom Left) -->
+  <g transform="translate(74 184) scale(0.7)">
+    <circle cx="0" cy="-24" r="26" fill="url(#peonyPeach)" opacity="0.92"/>
+    <circle cx="24" cy="-4" r="24" fill="url(#peonyPeach)" opacity="0.92"/>
+    <circle cx="14" cy="22" r="25" fill="url(#peonyPeach)" opacity="0.9"/>
+    <circle cx="-18" cy="20" r="24" fill="url(#peonyPeach)" opacity="0.9"/>
+    <circle cx="-24" cy="-6" r="24" fill="url(#peonyPeach)" opacity="0.92"/>
+    <circle cx="0" cy="0" r="20" fill="#FFF3EB" opacity="0.85"/>
+    <circle cx="0" cy="0" r="9" fill="url(#peonyCenter)"/>
+  </g>
+
+  <!-- Small Peony Buds & Golden Dewdrops -->
+  <circle cx="244" cy="64" r="13" fill="url(#peonyPink)" opacity="0.88"/>
+  <circle cx="64" cy="244" r="13" fill="url(#peonyPink)" opacity="0.88"/>
+  <g fill="#E6C374" opacity="0.88">
+    <circle cx="294" cy="68" r="3.4"/><circle cx="306" cy="74" r="2.4"/>
+    <circle cx="68" cy="296" r="3.4"/><circle cx="76" cy="308" r="2.4"/>
+    <circle cx="164" cy="148" r="3"/><circle cx="148" cy="166" r="2.5"/>
+  </g>
+</svg>

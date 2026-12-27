@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="دعوة زفاف إلكترونية فاخرة بظرف ثلاثي الأبعاد وختم شمعي وموسيقى هادئة وعد تنازلي وتأكيد حضور." />
+    content="دعوة زفاف إلكترونية فاخرة بظرف ثلاثي الأبعاد وختم شمعي وورود متنوعة وموسيقى هادئة." />
   <meta name="theme-color" content="#FAF6F0" />
 
   <!-- Open Graph لمشاركة رابط الدعوة بشكل فاخر على واتساب -->
@@ -32,21 +32,21 @@
 
 <body class="is-locked">
 
-  <!-- طبقة بتلات الورد والنجوم الذهبية والاحتفال -->
+  <!-- طبقة بتلات الورود المتنوعة والياسمين والنجوم الذهبية والاحتفال -->
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <!-- ======================================================================
-       شاشة الترحيب السينمائية (الظرف الملكي + الختم الشمعي + الورود)
+       شاشة الترحيب السينمائية (الظرف الملكي + الختم الشمعي + حديقة ورود متنوعة)
        ====================================================================== -->
   <div id="splash-overlay" class="splash-overlay" role="dialog" aria-modal="true" aria-label="ظرف دعوة الزفاف">
     <div class="splash-frame" aria-hidden="true"></div>
 
-    <!-- ورود مائية تزيّن زوايا شاشة الترحيب -->
+    <!-- ٤ أنواع ورود مختلفة تزيّن زوايا شاشة الترحيب -->
     <img src="assets/images/floral-corner.svg" alt="" class="splash-floral splash-floral--tl" aria-hidden="true" />
-    <img src="assets/images/floral-corner.svg" alt="" class="splash-floral splash-floral--br" aria-hidden="true" />
-    <img src="assets/images/floral-corner.svg" alt="" class="splash-floral splash-floral--tr" aria-hidden="true" />
-    <img src="assets/images/floral-corner.svg" alt="" class="splash-floral splash-floral--bl" aria-hidden="true" />
+    <img src="assets/images/flowers/peony-cluster.svg" alt="" class="splash-floral splash-floral--br" aria-hidden="true" />
+    <img src="assets/images/flowers/orchid-lavender.svg" alt="" class="splash-floral splash-floral--tr" aria-hidden="true" />
+    <img src="assets/images/flowers/tulip-hydrangea.svg" alt="" class="splash-floral splash-floral--bl" aria-hidden="true" />
 
     <div class="splash-content">
       <header class="splash-header">
@@ -56,15 +56,18 @@
         </div>
       </header>
 
-      <!-- الظرف الفاخر ثلاثي الأبعاد -->
+      <!-- إكليل الياسمين والزنبق يتوّج الظرف -->
+      <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="envelope-garland" aria-hidden="true" />
+
+      <!-- الظرف الفاخر ثلاثي الأبعاد المحاط بباقات الورود المتنوعة -->
       <div id="envelope-stage" class="envelope-stage" tabindex="0" role="button" aria-label="اضغط لفتح ظرف الدعوة">
         <div class="envelope-glow" aria-hidden="true"></div>
 
-        <!-- أغصان وردية تلتف خلف الظرف -->
-        <img src="assets/images/floral-corner.svg" alt="" class="envelope-sprig envelope-sprig--right"
-          aria-hidden="true" />
-        <img src="assets/images/floral-corner.svg" alt="" class="envelope-sprig envelope-sprig--left"
-          aria-hidden="true" />
+        <!-- ٤ باقات ورد متنوعة تلتف خلف الظرف -->
+        <img src="assets/images/flowers/peony-cluster.svg" alt="" class="envelope-sprig envelope-sprig--right" aria-hidden="true" />
+        <img src="assets/images/flowers/tulip-hydrangea.svg" alt="" class="envelope-sprig envelope-sprig--left" aria-hidden="true" />
+        <img src="assets/images/floral-corner.svg" alt="" class="envelope-sprig envelope-sprig--top-left" aria-hidden="true" />
+        <img src="assets/images/flowers/orchid-lavender.svg" alt="" class="envelope-sprig envelope-sprig--bottom-right" aria-hidden="true" />
 
         <div class="envelope">
           <!-- خلفية الظرف مع البطانة الذهبية -->
@@ -75,7 +78,7 @@
           <!-- بطاقة الدعوة التي تخرج برشاقة عند الفتح -->
           <div class="envelope-card">
             <div class="envelope-card__inner">
-              <span class="envelope-card__label">دعوة زفاف ملكية</span>
+              <span class="envelope-card__label">دعوة زفاف</span>
               <h2 id="envelope-names" class="envelope-card__names">عمر &amp; دنيا</h2>
               <div class="envelope-card__divider"></div>
               <p id="envelope-date" class="envelope-card__date">الجمعة — ١٨ يونيو ٢٠٢٧</p>
@@ -127,7 +130,6 @@
         <li><a href="#gallery">الألبوم</a></li>
         <li><a href="#schedule">برنامج الحفل</a></li>
         <li><a href="#venue">القاعة</a></li>
-        <li><a href="#rsvp">تأكيد الحضور</a></li>
         <li><a href="#wishes">التهاني</a></li>
       </ul>
     </div>
@@ -149,25 +151,24 @@
   </div>
 
   <!-- ======================================================================
-       المحتوى الرئيسي لدعوة الزفاف
+       المحتوى الرئيسي لدعوة الزفاف — مزدان بحديقة ورود متنوعة في كل قسم
        ====================================================================== -->
   <main>
 
     <!-- 1. القسم الرئيسي (Hero) -->
     <section id="hero" class="hero">
       <img src="assets/images/floral-corner.svg" alt="" class="hero__floral hero__floral--tl" aria-hidden="true" />
-      <img src="assets/images/floral-corner.svg" alt="" class="hero__floral hero__floral--br" aria-hidden="true" />
+      <img src="assets/images/flowers/peony-cluster.svg" alt="" class="hero__floral hero__floral--tr" aria-hidden="true" />
+      <img src="assets/images/flowers/orchid-lavender.svg" alt="" class="hero__floral hero__floral--bl" aria-hidden="true" />
+      <img src="assets/images/flowers/tulip-hydrangea.svg" alt="" class="hero__floral hero__floral--br" aria-hidden="true" />
 
       <div class="container hero__grid">
         <div class="hero__text reveal">
           <p id="hero-bismillah" class="hero__bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-          <p id="hero-verse" class="hero__verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا
-            لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
-          <!-- <p id="hero-surah" class="hero__surah">سورة الروم — آية ٢١</p> -->
+          <p id="hero-verse" class="hero__verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+          <p id="hero-surah" class="hero__surah">سورة الروم — آية ٢١</p>
 
-          <div id="hero-guest-pill" class="hero__guest-pill">
-            🤍 أهلاً بكم في <strong>ليلة العمر</strong>
-          </div>
+          <div id="hero-guest-pill" class="hero__guest-pill" hidden></div>
 
           <p id="hero-invite-sub" class="hero__invite-sub">يتشرف آل العريس وآل العروس بدعوتكم لحضور حفل زفاف نجليهما</p>
 
@@ -175,13 +176,11 @@
 
           <div class="ornament-divider" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
             </svg>
           </div>
 
-          <p id="hero-quote" class="hero__quote">بكل الحب والسعادة، ننتظركم لتشاركونا أجمل ليالي العمر وتكتمل فرحتنا
-            بوجودكم الغالي.</p>
+          <p id="hero-quote" class="hero__quote">بكل الحب والسعادة، ننتظركم لتشاركونا أجمل ليالي العمر وتكتمل فرحتنا بوجودكم الغالي.</p>
 
           <div class="hero__date-bar">
             <div class="hero__date-item">
@@ -201,7 +200,7 @@
           </div>
 
           <div class="hero__actions">
-            <a href="#rsvp" class="btn btn--gold">تأكيد الحضور 🤍</a>
+            <a href="#wishes" class="btn btn--gold">اترك تهنئة للعروسين 🤍</a>
             <a href="#venue" class="btn btn--outline">موقع القاعة 📍</a>
           </div>
 
@@ -212,8 +211,10 @@
         </div>
 
         <div class="hero__portrait-wrap reveal reveal--scale reveal-delay-2">
+          <!-- إكليل الياسمين والورد يعلو قوس صورة العروسين -->
+          <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="hero__arch-garland" aria-hidden="true" />
           <div class="hero__arch-frame">
-            <img id="hero-arch-img" src="assets/images/couple-hero.svg" alt="صورة العروسين" class="hero__arch-img" />
+            <img id="hero-arch-img" src="assets/images/couple-hero.svg" alt="صورة العروسين عمر ودنيا" class="hero__arch-img" />
             <div id="hero-monogram" class="hero__monogram-badge">ع &amp; د</div>
           </div>
         </div>
@@ -222,18 +223,11 @@
 
     <!-- 2. العد التنازلي وإضافة للتقويم -->
     <section id="countdown" class="section section--tinted">
+      <img src="assets/images/flowers/peony-cluster.svg" alt="" class="section-floral section-floral--tl" aria-hidden="true" />
+      <img src="assets/images/flowers/tulip-hydrangea.svg" alt="" class="section-floral section-floral--br" aria-hidden="true" />
+
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">احفظوا التاريخ</span>
-          <h2 class="section-title">العد التنازلي لليلة العمر</h2>
-          <p class="section-desc">تتسارع الدقائق شوقاً للقاء الأحبة والاحتفال بأجمل بداية</p>
-          <div class="ornament-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="12" r="9" />
-              <polyline points="12 7 12 12 15.5 14" />
-            </svg>
-          </div>
-        </div>
+        <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="floral-garland reveal" aria-hidden="true" />
 
         <p id="countdown-live-msg" class="countdown-live-msg" hidden></p>
 
@@ -269,6 +263,10 @@
 
     <!-- 3. حكايتنا (Love Story Timeline) -->
     <section id="story" class="section">
+      <img src="assets/images/flowers/orchid-lavender.svg" alt="" class="section-floral section-floral--tl section-floral--tall" aria-hidden="true" />
+      <img src="assets/images/floral-corner.svg" alt="" class="section-floral section-floral--tr" aria-hidden="true" />
+      <img src="assets/images/flowers/peony-cluster.svg" alt="" class="section-floral section-floral--br" aria-hidden="true" />
+
       <div class="container">
         <div class="section-header reveal">
           <span class="section-kicker">فصول من المودة</span>
@@ -276,8 +274,7 @@
           <p class="section-desc">أجمل المحطات التي جمعتنا حتى نصل إلى هذه الليلة المباركة</p>
           <div class="ornament-divider" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
             </svg>
           </div>
         </div>
@@ -288,6 +285,9 @@
 
     <!-- 4. ألبوم صور العروسين -->
     <section id="gallery" class="section section--tinted">
+      <img src="assets/images/flowers/tulip-hydrangea.svg" alt="" class="section-floral section-floral--tr" aria-hidden="true" />
+      <img src="assets/images/floral-corner.svg" alt="" class="section-floral section-floral--bl" aria-hidden="true" />
+
       <div class="container">
         <div class="section-header reveal">
           <span class="section-kicker">ذكريات مضيئة</span>
@@ -308,7 +308,12 @@
 
     <!-- 5. برنامج ليلة الزفاف -->
     <section id="schedule" class="section">
+      <img src="assets/images/flowers/peony-cluster.svg" alt="" class="section-floral section-floral--tl" aria-hidden="true" />
+      <img src="assets/images/flowers/orchid-lavender.svg" alt="" class="section-floral section-floral--br section-floral--tall" aria-hidden="true" />
+
       <div class="container">
+        <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="floral-garland reveal" aria-hidden="true" />
+
         <div class="section-header reveal">
           <span class="section-kicker">تفاصيل الأمسية</span>
           <h2 class="section-title">برنامج ليلة الزفاف</h2>
@@ -326,6 +331,9 @@
 
     <!-- 6. القاعة والموقع -->
     <section id="venue" class="section section--tinted">
+      <img src="assets/images/floral-corner.svg" alt="" class="section-floral section-floral--tl" aria-hidden="true" />
+      <img src="assets/images/flowers/tulip-hydrangea.svg" alt="" class="section-floral section-floral--br" aria-hidden="true" />
+
       <div class="container">
         <div class="section-header reveal">
           <span class="section-kicker">المكان والموعد</span>
@@ -343,8 +351,7 @@
           <div class="venue-card reveal reveal--right">
             <div>
               <h3 id="venue-name" class="venue-card__name">قاعة اللوتس الملكية — فندق الماسة</h3>
-              <p id="venue-city" style="color: var(--gold-deep); font-weight: 600; margin-bottom: 18px;">القاهرة، مصر
-              </p>
+              <p id="venue-city" style="color: var(--gold-deep); font-weight: 600; margin-bottom: 18px;">القاهرة، مصر</p>
 
               <div class="venue-meta">
                 <div class="venue-meta__row">
@@ -362,27 +369,10 @@
                     <span id="venue-date-time" class="venue-meta__value">الجمعة ١٨ يونيو ٢٠٢٧ — السابعة مساءً</span>
                   </div>
                 </div>
-
-                <div class="venue-meta__row">
-                  <span class="venue-meta__icon" aria-hidden="true">👔</span>
-                  <div>
-                    <span class="venue-meta__label">الزي المقترح (Dress Code)</span>
-                    <span id="venue-dress-code" class="venue-meta__value">ملابس رسمية أنيقة (Formal / Classic)</span>
-                  </div>
-                </div>
-
-                <div class="venue-meta__row">
-                  <span class="venue-meta__icon" aria-hidden="true">🚗</span>
-                  <div>
-                    <span class="venue-meta__label">مواقف السيارات</span>
-                    <span id="venue-parking" class="venue-meta__value">تتوفر خدمة صف السيارات أمام القاعة</span>
-                  </div>
-                </div>
               </div>
             </div>
 
             <div>
-              <p id="venue-extra-note" style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 18px;"></p>
               <a id="venue-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--gold"
                 style="width: 100%;">
                 🗺️ افتح الاتجاهات على خرائط جوجل
@@ -391,95 +381,26 @@
           </div>
 
           <div class="venue-map-wrap reveal reveal--left">
-            <iframe id="venue-map-iframe" title="موقع قاعة الزفاف على خرائط جوجل" loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+            <iframe
+              id="venue-map-iframe"
+              title="موقع قاعة الزفاف على خرائط جوجل"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
             </iframe>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. تأكيد الحضور (RSVP) -->
-    <section id="rsvp" class="section">
+    <!-- 7. دفتر التهاني والأمنيات (Guestbook) -->
+    <section id="wishes" class="section">
+      <img src="assets/images/flowers/peony-cluster.svg" alt="" class="section-floral section-floral--tr" aria-hidden="true" />
+      <img src="assets/images/flowers/orchid-lavender.svg" alt="" class="section-floral section-floral--bl section-floral--tall" aria-hidden="true" />
+
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">يسعدنا تشريفكم</span>
-          <h2 class="section-title">تأكيد الحضور</h2>
-          <p class="section-desc">أخبرونا بتشريفكم لنستعد لاستقبالكم بما يليق بمحبتكم الغالية</p>
-          <div class="ornament-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
-          </div>
-        </div>
+        <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="floral-garland reveal" aria-hidden="true" />
 
-        <div class="rsvp-card reveal reveal--scale">
-          <form id="rsvp-form" class="form-grid" novalidate>
-            <div class="form-group">
-              <label for="rsvp-name">الاسم الكريم *</label>
-              <input id="rsvp-name" type="text" class="form-control" placeholder="مثال: أ. محمد أحمد والعائلة"
-                required />
-            </div>
-
-            <div class="form-group">
-              <label>هل ستشرفوننا بالحضور؟</label>
-              <div class="attendance-choices">
-                <label class="choice-pill">
-                  <input type="radio" name="attendance" value="yes" checked />
-                  <span>سأحضر بكل سرور 🤍</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="attendance" value="no" />
-                  <span>أعتذر لظروف خاصة 💐</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div id="rsvp-guests-group" class="form-group">
-                <label for="rsvp-guests">عدد الحضور (معك)</label>
-                <select id="rsvp-guests" class="form-control">
-                  <option value="1">شخص واحد (١)</option>
-                  <option value="2">شخصان (٢)</option>
-                  <option value="3">٣ أشخاص</option>
-                  <option value="4">٤ أشخاص</option>
-                  <option value="5">٥ أشخاص أو أكثر</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="rsvp-note">ملاحظة أو رسالة خاصة (اختياري)</label>
-                <input id="rsvp-note" type="text" class="form-control" placeholder="أي ملاحظة لطيفة للعروسين..." />
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn--gold" style="width: 100%; margin-top: 6px;">
-              تأكيد الرد وإرسال البهجة ✨
-            </button>
-          </form>
-
-          <!-- حالة النجاح بعد الإرسال -->
-          <div id="rsvp-success" class="rsvp-success" aria-live="polite">
-            <div class="rsvp-success__badge" aria-hidden="true">✓</div>
-            <h3 id="rsvp-success-title">يسعدنا ويشرفنا حضورك!</h3>
-            <p id="rsvp-success-desc">تم تسجيل تأكيد حضورك بكل سرور.</p>
-            <div class="rsvp-success__actions">
-              <a id="rsvp-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
-                💬 إرسال التأكيد عبر واتساب للعريس
-              </a>
-              <button id="rsvp-edit-btn" type="button" class="btn btn--outline">
-                تعديل الرد
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. دفتر التهاني والأمنيات (Guestbook) -->
-    <section id="wishes" class="section section--tinted">
-      <div class="container">
         <div class="section-header reveal">
           <span class="section-kicker">كلمات تبقى ذكرى</span>
           <h2 class="section-title">دفتر التهاني والأمنيات</h2>
@@ -500,11 +421,9 @@
               <button type="button" class="quick-dua-chip"
                 data-quick-dua="بارك الله لكما وبارك عليكما وجمع بينكما في خير 🤍💍">بارك الله لكما 🤍</button>
               <button type="button" class="quick-dua-chip"
-                data-quick-dua="ألف مبروك يا أجمل عروسين! ربنا يملأ حياتكم سعادة وهنا وبركة دائمة ✨💐">ألف مبروك
-                ✨</button>
+                data-quick-dua="ألف مبروك يا أجمل عروسين! ربنا يملأ حياتكم سعادة وهنا وبركة دائمة ✨💐">ألف مبروك ✨</button>
               <button type="button" class="quick-dua-chip"
-                data-quick-dua="اللهم اجعله زواجاً مباركاً ميموناً وارزقهما المودة والرحمة والسكينة طوال العمر 🌹">دعاء
-                بالبركة 🌹</button>
+                data-quick-dua="اللهم اجعله زواجاً مباركاً ميموناً وارزقهما المودة والرحمة والسكينة طوال العمر 🌹">دعاء بالبركة 🌹</button>
             </div>
 
             <form id="wish-form" class="form-grid">
@@ -535,6 +454,7 @@
        ====================================================================== -->
   <footer class="footer">
     <div class="container">
+      <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="floral-garland floral-garland--footer" aria-hidden="true" />
       <div id="footer-monogram" class="footer__monogram">عمر &amp; دنيا</div>
       <p id="footer-dua" class="footer__dua">بارك الله لنا وبارك علينا وجمع بيننا في خير 🤍</p>
 
@@ -580,8 +500,7 @@
 
       <div class="modal-actions">
         <button id="copy-custom-link-btn" type="button" class="btn btn--gold">📋 نسخ الرابط</button>
-        <a id="share-custom-link-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">💬
-          إرسال عبر واتساب</a>
+        <a id="share-custom-link-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">💬 إرسال عبر واتساب</a>
       </div>
     </div>
   </div>

@@ -43,9 +43,108 @@ button, input, textarea, select {
   font-family: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .container {
+  position: relative;
+  z-index: 2;
   width: min(100% - 32px, 1140px);
   margin-inline: auto;
+}
+
+/* ==========================================================================
+   زخارف الورود المتنوعة المنتشرة في جميع الأقسام
+   ========================================================================== */
+.section {
+  overflow: hidden;
+}
+
+.section-floral {
+  position: absolute;
+  width: clamp(160px, 24vw, 320px);
+  height: auto;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  z-index: 0;
+  animation: sectionFloralFloat 8s ease-in-out infinite;
+}
+
+.section-floral--tl { top: -18px; left: -18px; }
+.section-floral--tr { top: -18px; right: -18px; transform: scaleX(-1); animation-name: sectionFloralFloatFlipX; }
+.section-floral--bl { bottom: -18px; left: -18px; transform: scaleY(-1); animation-name: sectionFloralFloatFlipY; }
+.section-floral--br { bottom: -18px; right: -18px; transform: rotate(180deg); animation-name: sectionFloralFloatRot; }
+
+.section-floral--tall {
+  width: clamp(140px, 20vw, 270px);
+  opacity: 0.68;
+}
+
+.floral-garland {
+  display: block;
+  width: clamp(260px, 62vw, 480px);
+  height: auto;
+  margin: 0 auto 24px;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.floral-garland--footer {
+  mix-blend-mode: normal;
+  opacity: 0.85;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+  margin-bottom: 14px;
+}
+
+.hero__floral--tr {
+  top: -12px;
+  right: -12px;
+  width: clamp(150px, 22vw, 280px);
+  transform: scaleX(-1);
+  opacity: 0.72;
+}
+
+.hero__floral--bl {
+  bottom: -12px;
+  left: -12px;
+  width: clamp(150px, 22vw, 280px);
+  transform: scaleY(-1);
+  opacity: 0.72;
+}
+
+.hero__arch-garland {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86%;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes sectionFloralFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(1.2deg); }
+}
+
+@keyframes sectionFloralFloatFlipX {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(-7px); }
+}
+
+@keyframes sectionFloralFloatFlipY {
+  0%, 100% { transform: scaleY(-1) translateY(0); }
+  50% { transform: scaleY(-1) translateY(7px); }
+}
+
+@keyframes sectionFloralFloatRot {
+  0%, 100% { transform: rotate(180deg) translateY(0); }
+  50% { transform: rotate(181.2deg) translateY(7px); }
 }
 
 /* ==========================================================================
@@ -846,7 +945,7 @@ button, input, textarea, select {
   font-family: var(--font-serif);
   font-size: 1.32rem;
   color: var(--ink-dark);
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .schedule-card__desc {
