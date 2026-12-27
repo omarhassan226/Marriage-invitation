@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as wishesHandler from "./api/wishes.js";
 import * as healthHandler from "./api/health.js";
+import * as adminAuthHandler from "./api/admin-auth.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -74,6 +75,11 @@ const server = http.createServer(async (req, res) => {
 
     if (urlPath === "/api/health") {
       await handleApi(req, res, healthHandler);
+      return;
+    }
+
+    if (urlPath === "/api/admin-auth") {
+      await handleApi(req, res, adminAuthHandler);
       return;
     }
 

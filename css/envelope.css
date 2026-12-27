@@ -652,6 +652,29 @@
 }
 
 @media (max-width: 480px) {
+  .splash-frame {
+    inset: 10px;
+  }
+  .splash-floral {
+    width: clamp(140px, 44vw, 210px);
+  }
+  .splash-floral--tr,
+  .splash-floral--bl {
+    width: clamp(110px, 34vw, 165px);
+    opacity: 0.58;
+  }
+  .splash-header {
+    margin-bottom: 16px;
+  }
+  .envelope-garland {
+    width: min(74vw, 260px);
+    margin-bottom: -10px;
+  }
+  .envelope-stage {
+    width: min(88vw, 355px);
+    height: min(60vw, 238px);
+    margin: 10px 0 22px;
+  }
   .wax-seal-btn {
     width: 74px;
     height: 74px;
@@ -664,7 +687,12 @@
     font-size: 1.15rem;
   }
   .envelope-sprig {
-    width: 82px;
-    height: 82px;
+    width: 84px;
+    height: 84px;
+  }
+  .envelope-sprig--top-left,
+  .envelope-sprig--bottom-right {
+    width: 74px;
+    height: 74px;
   }
 }

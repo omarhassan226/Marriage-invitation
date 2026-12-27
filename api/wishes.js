@@ -1,20 +1,22 @@
 /**
  * واجهة برمجية كاملة لدفتر التهاني والأمنيات (MongoDB Atlas + Vercel Functions)
- * - GET   /api/wishes : جلب جميع التهاني المحفوظة من قاعدة البيانات (الأحدث أولاً)
- * - POST  /api/wishes : حفظ تهنئة جديدة بشكل دائم في MongoDB
- * - PATCH /api/wishes : تحديث عدد الإعجابات (♥) على تهنئة بشكل دائم
+ * - GET    /api/wishes : جلب جميع التهاني المحفوظة من قاعدة البيانات (الأحدث أولاً)
+ * - POST   /api/wishes : حفظ تهنئة جديدة بشكل دائم في MongoDB
+ * - PATCH  /api/wishes : تحديث عدد الإعجابات على تهنئة بشكل دائم
+ * - DELETE /api/wishes : حذف تهنئة (محمي بكلمة مرور العريس x-admin-password فقط)
  */
 
 import { ObjectId } from "mongodb";
 import { getDatabase } from "../lib/mongodb.js";
+import { verifyAdminPassword } from "./admin-auth.js";
 
 const COLLECTION = "wishes";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type"
+  "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, x-admin-password"
 };
 
 export async function OPTIONS() {
@@ -136,7 +138,6 @@ export async function PATCH(request) {
     const db = await getDatabase();
     const objectId = new ObjectId(id);
 
-    // تحديث ذري مع ضمان عدم نزول عدد الإعجابات تحت الصفر
     const filter = delta === -1 ? { _id: objectId, likes: { $gt: 0 } } : { _id: objectId };
     await db.collection(COLLECTION).updateOne(filter, { $inc: { likes: delta } });
 
@@ -156,6 +157,49 @@ export async function PATCH(request) {
     console.error("[api/wishes PATCH] Failed to update likes:", error);
     return Response.json(
       { ok: false, error: "تعذّر تحديث الإعجاب" },
+      { status: 500, headers: JSON_HEADERS }
+    );
+  }
+}
+
+export async function DELETE(request) {
+  try {
+    const adminPassword = (request.headers.get("x-admin-password") || "").trim();
+    if (!verifyAdminPassword(adminPassword)) {
+      return Response.json(
+        { ok: false, error: "غير مصرّح لك بحذف التعليقات" },
+        { status: 401, headers: JSON_HEADERS }
+      );
+    }
+
+    const body = await request.json().catch(() => null);
+    const id = String((body && body.id) || "").trim();
+
+    if (!ObjectId.isValid(id)) {
+      return Response.json(
+        { ok: false, error: "معرّف التهنئة غير صالح" },
+        { status: 400, headers: JSON_HEADERS }
+      );
+    }
+
+    const db = await getDatabase();
+    const result = await db.collection(COLLECTION).deleteOne({ _id: new ObjectId(id) });
+
+    if (result.deletedCount === 0) {
+      return Response.json(
+        { ok: false, error: "التهنئة غير موجودة أو تم حذفها بالفعل" },
+        { status: 404, headers: JSON_HEADERS }
+      );
+    }
+
+    return Response.json(
+      { ok: true, deletedId: id },
+      { status: 200, headers: JSON_HEADERS }
+    );
+  } catch (error) {
+    console.error("[api/wishes DELETE] Failed to delete wish:", error);
+    return Response.json(
+      { ok: false, error: "حدث خطأ أثناء حذف التهنئة" },
       { status: 500, headers: JSON_HEADERS }
     );
   }
