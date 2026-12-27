@@ -69,6 +69,7 @@
         splashGuestEl.innerHTML = `إلى ضيفنا العزيز: <strong>${escapeText(guestName)}</strong>`;
       }
       if (heroGuestEl) {
+        heroGuestEl.hidden = false;
         heroGuestEl.innerHTML = `✨ دعوة خاصة إلى: <strong>${escapeText(guestName)}</strong>`;
       }
     } else {
@@ -76,7 +77,7 @@
         splashGuestEl.innerHTML = `دعوة خاصة لحضور <strong>حفل زفافنا</strong>`;
       }
       if (heroGuestEl) {
-        heroGuestEl.innerHTML = `🤍 أهلاً بكم في <strong>ليلة العمر</strong>`;
+        heroGuestEl.hidden = true;
       }
     }
 
@@ -136,15 +137,13 @@
       `).join("");
     }
 
-    // بناء برنامج الحفل
+    // بناء برنامج الحفل (أيقونة وعنوان فقط بأناقة)
     const scheduleEl = document.getElementById("schedule-grid");
     if (scheduleEl && Array.isArray(cfg.schedule)) {
       scheduleEl.innerHTML = cfg.schedule.map((item, idx) => `
         <article class="schedule-card reveal reveal-delay-${(idx % 4) + 1}" data-tilt data-tilt-max="7">
           <div class="schedule-card__icon" aria-hidden="true">${ICONS[item.icon] || ICONS.sparkle}</div>
-          <span class="schedule-card__time">${escapeText(item.time)}</span>
           <h3 class="schedule-card__title">${escapeText(item.title)}</h3>
-          <p class="schedule-card__desc">${escapeText(item.description)}</p>
         </article>
       `).join("");
     }

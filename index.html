@@ -236,9 +236,7 @@
           <p id="hero-verse" class="hero__verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
           <p id="hero-surah" class="hero__surah">سورة الروم — آية ٢١</p>
 
-          <div id="hero-guest-pill" class="hero__guest-pill">
-            🤍 أهلاً بكم في <strong>ليلة العمر</strong>
-          </div>
+          <div id="hero-guest-pill" class="hero__guest-pill" hidden></div>
 
           <p id="hero-invite-sub" class="hero__invite-sub">يتشرف آل العريس وآل العروس بدعوتكم لحضور حفل زفاف نجليهما</p>
 
@@ -301,17 +299,6 @@
     <!-- 2. العد التنازلي وإضافة للتقويم -->
     <section id="countdown" class="section section--tinted">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">احفظوا التاريخ</span>
-          <h2 class="section-title">العد التنازلي لليلة العمر</h2>
-          <p class="section-desc">تتسارع الدقائق شوقاً للقاء الأحبة والاحتفال بأجمل بداية</p>
-          <div class="ornament-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>
-            </svg>
-          </div>
-        </div>
-
         <p id="countdown-live-msg" class="countdown-live-msg" hidden></p>
 
         <div class="countdown-grid" aria-live="polite">
@@ -438,27 +425,10 @@
                     <span id="venue-date-time" class="venue-meta__value">الجمعة ١٨ يونيو ٢٠٢٧ — السابعة مساءً</span>
                   </div>
                 </div>
-
-                <div class="venue-meta__row">
-                  <span class="venue-meta__icon" aria-hidden="true">👔</span>
-                  <div>
-                    <span class="venue-meta__label">الزي المقترح (Dress Code)</span>
-                    <span id="venue-dress-code" class="venue-meta__value">ملابس رسمية أنيقة (Formal / Classic)</span>
-                  </div>
-                </div>
-
-                <div class="venue-meta__row">
-                  <span class="venue-meta__icon" aria-hidden="true">🚗</span>
-                  <div>
-                    <span class="venue-meta__label">مواقف السيارات</span>
-                    <span id="venue-parking" class="venue-meta__value">تتوفر خدمة صف السيارات أمام القاعة</span>
-                  </div>
-                </div>
               </div>
             </div>
 
             <div>
-              <p id="venue-extra-note" style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 18px;"></p>
               <a id="venue-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--gold" style="width: 100%;">
                 🗺️ افتح الاتجاهات على خرائط جوجل
               </a>

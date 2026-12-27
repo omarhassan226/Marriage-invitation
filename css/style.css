@@ -44,6 +44,10 @@ button, input, textarea, select {
   font-family: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .container {
   width: min(100% - 32px, 1140px);
   margin-inline: auto;
@@ -961,7 +965,7 @@ button, input, textarea, select {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   color: var(--ink-dark);
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .schedule-card__desc {
