@@ -160,7 +160,7 @@
           <div class="wish-card wish-state-card">
             <span class="material-symbols-rounded icon-gold" style="font-size: 30px; margin-bottom: 8px;" aria-hidden="true">favorite</span>
             <p class="wish-card__text" style="margin-bottom: 0;">
-              كونوا أول من يكتب دعوة وتهنئة جميلة تبقى ذكرى دائمة لعمر ودنيا
+              كونوا أول من يكتب دعوة وتهنئة جميلة تبقى ذكرى دائمة لعُمر ودنيا
             </p>
           </div>
         `;
@@ -504,7 +504,7 @@
           passInput.value = "";
           syncViews();
           if (renderMainWishesFn) renderMainWishesFn();
-          window.showToast && window.showToast("أهلاً بك يا عمر — تم تفعيل صلاحية إدارة التعليقات");
+          window.showToast && window.showToast("أهلاً بك يا عُمر — تم تفعيل صلاحية إدارة التعليقات");
         } catch (err) {
           if (errorEl) {
             errorEl.textContent = err.message || "كلمة المرور غير صحيحة";
@@ -553,23 +553,42 @@
 
     if (!modal || !input || !output) return;
 
+    function getActiveVersion() {
+      return window.WEDDING_ACTIVE_VERSION === "friends" ? "friends" : "family";
+    }
+
     function updateGeneratedLink() {
       const guestName = input.value.trim();
+      const version = getActiveVersion();
       const baseUrl = window.location.origin === "null"
         ? window.location.href.split("?")[0]
         : `${window.location.origin}${window.location.pathname}`;
-      const finalUrl = guestName
-        ? `${baseUrl}?guest=${encodeURIComponent(guestName)}`
-        : baseUrl;
+
+      const params = new URLSearchParams();
+      if (version === "friends") {
+        params.set("v", "friends");
+      }
+      if (guestName) {
+        params.set("guest", guestName);
+      }
+
+      const queryString = params.toString();
+      const finalUrl = queryString ? `${baseUrl}?${queryString}` : baseUrl;
 
       output.textContent = finalUrl;
 
       const couple = window.WEDDING_CONFIG.couple;
       const evt = window.WEDDING_CONFIG.event;
       const venue = window.WEDDING_CONFIG.venue;
-      const inviteMsg = guestName
-        ? `دعوة خاصة إلى *${guestName}*\nيسعدنا ويشرفنا دعوتكم لحضور حفل زفاف *${couple.groomName} و ${couple.brideName}* يوم ${evt.displayDay} ${evt.displayDate} في ${venue.name} - ${venue.city}.\nافتحوا الظرف من هنا:\n${finalUrl}`
-        : `دعوة زفاف *${couple.groomName} و ${couple.brideName}*\nيسعدنا حضوركم يوم ${evt.displayDay} ${evt.displayDate} في ${venue.name} - ${venue.city}.\nافتحوا الدعوة من هنا:\n${finalUrl}`;
+      const greetingLine = version === "friends"
+        ? (guestName
+            ? `أهلاً يا *${guestName}* 🤍\nمستنيينك تشاركنا فرحة عمرنا في حفل زفاف *${couple.groomName} و ${couple.brideName}* يوم ${evt.displayDay} ${evt.displayDate} في ${venue.name} - ${venue.city}.`
+            : `بكل الحب والبهجة 🤍\nنتشرف بدعوتكم لمشاركتنا أجمل ليالي العمر في حفل زفاف *${couple.groomName} و ${couple.brideName}* يوم ${evt.displayDay} ${evt.displayDate} في ${venue.name} - ${venue.city}.`)
+        : (guestName
+            ? `دعوة خاصة إلى *${guestName}*\nيتشرف الأستاذ حسن محمد عنبر وحرمه، والأستاذ وليد محمد عجمي وحرمه بدعوتكم لحضور حفل زفاف نجليهما *${couple.groomName} و ${couple.brideName}* يوم ${evt.displayDay} ${evt.displayDate} في ${venue.name} - ${venue.city}.`
+            : `دعوة زفاف *${couple.groomName} و ${couple.brideName}*\nيتشرف الأستاذ حسن محمد عنبر وحرمه، والأستاذ وليد محمد عجمي وحرمه بدعوتكم لحضور حفل زفاف نجليهما يوم ${evt.displayDay} ${evt.displayDate} في ${venue.name} - ${venue.city}.`);
+
+      const inviteMsg = `${greetingLine}\nافتحوا الظرف لمشاهدة الدعوة من هنا:\n${finalUrl}`;
 
       if (waShareBtn) {
         waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(inviteMsg)}`;

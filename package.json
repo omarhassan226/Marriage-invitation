@@ -8,9 +8,11 @@
     "node": ">=22"
   },
   "scripts": {
+    "env": "node scripts/setup-env.mjs",
+    "prestart": "node scripts/setup-env.mjs --silent",
     "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server.js"
   },
   "dependencies": {
-    "mongodb": "^6.15.0"
+    "mongodb": "^7.10.1"
   }
 }

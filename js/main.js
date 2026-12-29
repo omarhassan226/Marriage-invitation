@@ -33,6 +33,19 @@
     }
   }
 
+  function getInvitationVersionFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get("v") || params.get("mode") || params.get("type") || "").trim().toLowerCase();
+      if (raw === "friends" || raw === "friend" || raw === "youth" || raw === "shabab") {
+        return "friends";
+      }
+      return "family";
+    } catch (_) {
+      return "family";
+    }
+  }
+
   function setText(id, text) {
     const el = document.getElementById(id);
     if (el && typeof text === "string") el.textContent = text;
@@ -80,14 +93,40 @@
       }
     }
 
-    // شريط التنقل والهيرو
+    // شريط التنقل والهيرو (حسب النسخة: الأهل والكبار أو الأصدقاء)
+    const activeVersionKey = getInvitationVersionFromUrl();
+    window.WEDDING_ACTIVE_VERSION = activeVersionKey;
+    const activeVersion = (cfg.invitationVersions && cfg.invitationVersions[activeVersionKey]) || null;
+
     setText("nav-brand", couplePair);
     setText("hero-bismillah", couple.bismillah);
     setText("hero-verse", couple.quranVerse);
     setText("hero-surah", couple.quranSurah);
-    setText("hero-invite-sub", couple.invitationSubtitle);
+
+    const heroInviteEl = document.getElementById("hero-invite-sub");
+    if (heroInviteEl && activeVersion) {
+      if (activeVersionKey === "friends") {
+        heroInviteEl.classList.add("hero__invite-card--friends");
+        heroInviteEl.innerHTML = `
+          <span class="hero__invite-kicker">${escapeText(activeVersion.intro || "بكل الحب والبهجة")}</span>
+          <strong class="hero__invite-headline">${escapeText(activeVersion.headline || activeVersion.subtitle)}</strong>
+        `;
+      } else {
+        heroInviteEl.classList.remove("hero__invite-card--friends");
+        heroInviteEl.innerHTML = `
+          <span class="hero__invite-kicker">${escapeText(activeVersion.intro || "يتشرف كلٌّ من")}</span>
+          <div class="hero__invite-hosts">
+            <strong class="hero__invite-host">${escapeText(activeVersion.groomHost || "")}</strong>
+            <span class="hero__invite-amp" aria-hidden="true">✦ و ✦</span>
+            <strong class="hero__invite-host">${escapeText(activeVersion.brideHost || "")}</strong>
+          </div>
+          <span class="hero__invite-outro">${escapeText(activeVersion.outro || "بدعوتكم لحضور حفل زفاف نجليهما")}</span>
+        `;
+      }
+    }
+
     setText("hero-names", couplePair);
-    setText("hero-quote", couple.heroQuote);
+    setText("hero-quote", (activeVersion && activeVersion.quote) || couple.heroQuote);
     setText("hero-day", event.displayDay);
     setText("hero-date", event.displayDate);
     setText("hero-time", event.displayTime);
@@ -326,7 +365,7 @@
         musicBtn.classList.toggle("is-playing", playing);
         musicBtn.setAttribute("aria-pressed", String(playing));
         if (musicStatus) {
-          musicStatus.textContent = playing ? "الموسيقى تعمل" : "تشغيل الموسيقى";
+          musicStatus.textContent = playing ? "إيقاف الموسيقى" : "تشغيل الموسيقى";
         }
       });
     }
@@ -375,6 +414,9 @@
     if (window.WeddingInteractive) {
       window.WeddingInteractive.initWishes(guestName);
       window.WeddingInteractive.initGuestLinkModal();
+    }
+    if (window.WeddingMagic) {
+      window.WeddingMagic.init(guestName);
     }
   });
 })();

@@ -5,16 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description"
-    content="دعوة زفاف عمر ودنيا — الأربعاء ٣١ مارس ٢٠٢٧ في قاعة La Jole ببورسعيد." />
+    content="دعوة زفاف عُمر ودنيا — الأربعاء ٣١ مارس ٢٠٢٧ في قاعة La Jole ببورسعيد." />
   <meta name="theme-color" content="#FAF6F0" />
 
   <!-- Open Graph لمشاركة رابط الدعوة بشكل فاخر على واتساب -->
-  <meta property="og:title" content="دعوة زفاف عمر و دنيا — قاعة La Jole بورسعيد" />
+  <meta property="og:title" content="دعوة زفاف عُمر و دنيا — قاعة La Jole بورسعيد" />
   <meta property="og:description"
     content="يسعدنا حضوركم يوم الأربعاء ٣١ مارس ٢٠٢٧ في قاعة La Jole ببورسعيد. افتح الظرف لمشاهدة الدعوة!" />
   <meta property="og:type" content="website" />
 
-  <title>دعوة زفاف عمر و دنيا</title>
+  <title>دعوة زفاف عُمر و دنيا</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
   <!-- خطوط عربية ملكية + مكتبة أيقونات Google Fonts Material Symbols -->
@@ -32,12 +32,24 @@
   <link rel="stylesheet" href="css/envelope.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/magic.css" />
 </head>
 
 <body class="is-locked">
 
-  <!-- طبقة بتلات الورود المتنوعة والياسمين والنجوم الذهبية والاحتفال -->
+  <!-- طبقة النجوم الهادئة لوضع الشموع الليلي -->
+  <div class="candlelight-stars" aria-hidden="true"></div>
+
+  <!-- شريط التقدم الذهبي الرفيع أعلى الصفحة -->
+  <div id="scroll-journey" class="scroll-journey" aria-hidden="true">
+    <div id="scroll-journey-fill" class="scroll-journey__fill">
+      <span class="scroll-journey__heart">♥</span>
+    </div>
+  </div>
+
+  <!-- طبقة بتلات الورود المتنوعة والياسمين والنجوم الذهبية والاحتفال وذرات الضوء -->
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <canvas id="stardust-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <!-- ======================================================================
@@ -83,7 +95,7 @@
           <div class="envelope-card">
             <div class="envelope-card__inner">
               <span class="envelope-card__label">دعوة زفاف</span>
-              <h2 id="envelope-names" class="envelope-card__names">عمر &amp; دنيا</h2>
+              <h2 id="envelope-names" class="envelope-card__names">عُمر &amp; دنيا</h2>
               <div class="envelope-card__divider"></div>
               <p id="envelope-date" class="envelope-card__date">الأربعاء — ٣١ مارس ٢٠٢٧</p>
             </div>
@@ -99,7 +111,7 @@
             <div class="envelope-flap__front">
               <img src="assets/images/flowers/envelope-emboss-flap.svg" alt="" class="envelope-emboss-flap" aria-hidden="true" />
               <div class="envelope-flap__content">
-                <span id="flap-names" class="envelope-flap__names">عمر &amp; دنيا</span>
+                <span id="flap-names" class="envelope-flap__names">عُمر &amp; دنيا</span>
                 <span class="envelope-flap__emblem" aria-hidden="true">
                   <span class="envelope-flap__pearl"></span>
                 </span>
@@ -151,7 +163,7 @@
             </svg>
 
             <span class="wax-seal-inner-mark">
-              <span id="wax-seal-monogram" class="wax-seal-monogram">ع &amp; د</span>
+              <span id="wax-seal-monogram" class="wax-seal-monogram">عُمر &amp; دنيا</span>
               <svg class="wax-seal-sprig" viewBox="0 0 36 16" fill="none" aria-hidden="true">
                 <path d="M6 12 Q18 6 30 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
                 <ellipse cx="13" cy="7" rx="3.2" ry="1.8" transform="rotate(-24 13 7)" fill="currentColor"/>
@@ -183,7 +195,7 @@
        ====================================================================== -->
   <nav id="navbar" class="navbar" aria-label="التنقل السريع">
     <div class="container navbar__inner">
-      <a href="#hero" id="nav-brand" class="navbar__brand">عمر &amp; دنيا</a>
+      <a href="#hero" id="nav-brand" class="navbar__brand">عُمر &amp; دنيا</a>
       <ul class="navbar__links">
         <li><a href="#hero">البداية</a></li>
         <li><a href="#countdown">الموعد</a></li>
@@ -204,6 +216,15 @@
         <span></span><span></span><span></span><span></span>
       </span>
       <span id="music-status-text" class="music-btn__status">تشغيل الموسيقى</span>
+    </button>
+    <button id="theme-toggle-btn" type="button" class="floating-icon-btn" aria-pressed="false"
+      title="تبديل بين الأجواء النهارية وأجواء الشموع الليلية">
+      <span id="theme-toggle-icon" class="material-symbols-rounded icon-gold" aria-hidden="true">dark_mode</span>
+      <span id="theme-toggle-text" class="music-btn__status">أجواء الشموع</span>
+    </button>
+    <button id="send-love-btn" type="button" class="love-btn" title="أرسل نبض محبة للعروسين">
+      <span class="material-symbols-rounded love-btn__icon" aria-hidden="true">favorite</span>
+      <span id="love-count-value" class="love-btn__count">128</span>
     </button>
     <button type="button" class="floating-icon-btn" data-replay-envelope title="إعادة مشاهدة فتح الظرف">
       <span class="material-symbols-rounded icon-gold" aria-hidden="true">mark_email_unread</span>
@@ -231,9 +252,17 @@
 
           <div id="hero-guest-pill" class="hero__guest-pill" hidden></div>
 
-          <p id="hero-invite-sub" class="hero__invite-sub">يتشرف آل العريس وآل العروس بدعوتكم لحضور حفل زفاف نجليهما</p>
+          <div id="hero-invite-sub" class="hero__invite-card">
+            <span class="hero__invite-kicker">يتشرف كلٌّ من</span>
+            <div class="hero__invite-hosts">
+              <strong class="hero__invite-host">الأستاذ / حسن محمد عنبر وحرمه</strong>
+              <span class="hero__invite-amp" aria-hidden="true">✦ و ✦</span>
+              <strong class="hero__invite-host">الأستاذ / وليد محمد عجمي وحرمه</strong>
+            </div>
+            <span class="hero__invite-outro">بدعوتكم لحضور حفل زفاف نجليهما</span>
+          </div>
 
-          <h1 id="hero-names" class="hero__names gold-shimmer-text">عمر &amp; دنيا</h1>
+          <h1 id="hero-names" class="hero__names gold-shimmer-text">عُمر &amp; دنيا</h1>
 
           <div class="ornament-divider" aria-hidden="true">
             <span class="material-symbols-rounded icon-filled icon-gold">favorite</span>
@@ -278,8 +307,8 @@
         <div class="hero__portrait-wrap reveal reveal--scale reveal-delay-2">
           <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="hero__arch-garland" aria-hidden="true" />
           <div class="hero__arch-frame">
-            <img id="hero-arch-img" src="assets/images/couple-hero.svg" alt="صورة العروسين عمر ودنيا" class="hero__arch-img" />
-            <div id="hero-monogram" class="hero__monogram-badge">ع &amp; د</div>
+            <img id="hero-arch-img" src="assets/images/couple-dance.svg" alt="مشهد راقص للعروسين عُمر ودنيا" class="hero__arch-img" />
+            <div id="hero-monogram" class="hero__monogram-badge">عُمر &amp; دنيا</div>
           </div>
         </div>
       </div>
@@ -322,6 +351,10 @@
           <button id="download-ics" type="button" class="btn btn--outline">
             <span class="material-symbols-rounded icon-sm icon-gold" aria-hidden="true">notifications_active</span>
             <span>حفظ التذكير في الهاتف</span>
+          </button>
+          <button type="button" class="btn btn--outline" data-open-vip-card>
+            <span class="material-symbols-rounded icon-sm icon-gold" aria-hidden="true">workspace_premium</span>
+            <span>حفظ بطاقة الدعوة كصورة</span>
           </button>
         </div>
       </div>
@@ -513,13 +546,17 @@
   <footer class="footer">
     <div class="container">
       <img src="assets/images/flowers/jasmine-garland.svg" alt="" class="floral-garland floral-garland--footer" aria-hidden="true" />
-      <div id="footer-monogram" class="footer__monogram">عمر &amp; دنيا</div>
+      <div id="footer-monogram" class="footer__monogram">عُمر &amp; دنيا</div>
       <p id="footer-dua" class="footer__dua">بارك الله لنا وبارك علينا وجمع بيننا في خير</p>
 
       <div class="footer__actions">
         <button type="button" class="footer__btn" data-replay-envelope>
           <span class="material-symbols-rounded icon-sm" aria-hidden="true">mark_email_unread</span>
           <span>إعادة فتح الظرف الملكي</span>
+        </button>
+        <button type="button" class="footer__btn" data-open-vip-card>
+          <span class="material-symbols-rounded icon-sm" aria-hidden="true">workspace_premium</span>
+          <span>حفظ بطاقة الدعوة كصورة</span>
         </button>
         <button type="button" class="footer__btn" data-open-link-modal>
           <span class="material-symbols-rounded icon-sm" aria-hidden="true">link</span>
@@ -565,7 +602,7 @@
       <p>اكتب اسم الضيف أو العائلة ليظهر اسمه مباشرةً فوق الظرف الملكي وعند فتح الدعوة!</p>
 
       <div class="form-group">
-        <label for="custom-guest-input">اسم الضيف أو العائلة</label>
+        <label for="custom-guest-input">اسم الضيف أو العائلة (اختياري)</label>
         <input id="custom-guest-input" type="text" class="form-control" placeholder="مثال: أ. كريم محمود والعائلة" />
       </div>
 
@@ -635,6 +672,33 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       مودال معاينة وحفظ بطاقة الدعوة الفاخرة كصورة (VIP Story Card)
+       ====================================================================== -->
+  <div id="vip-card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vip-card-title">
+    <div class="modal-box modal-box--card">
+      <button id="vip-card-close" type="button" class="modal-box__close" aria-label="إغلاق">
+        <span class="material-symbols-rounded icon-sm" aria-hidden="true">close</span>
+      </button>
+      <h3 id="vip-card-title" class="modal-title-with-icon">
+        <span class="material-symbols-rounded icon-gold" aria-hidden="true">workspace_premium</span>
+        <span>بطاقة الدعوة التذكارية</span>
+      </h3>
+      <p class="vip-card-theme-hint">جاهزة للحفظ في هاتفك أو المشاركة في الستوري (تتكيّف تلقائياً مع وضع الشموع والوضع النهاري)</p>
+
+      <div class="vip-card-preview-wrap">
+        <img id="vip-card-preview-img" class="vip-card-preview-img" src="" alt="بطاقة دعوة زفاف عُمر ودنيا" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="vip-card-download-btn" type="button" class="btn btn--gold" style="width: 100%;">
+          <span class="material-symbols-rounded icon-sm" aria-hidden="true">download</span>
+          <span>تنزيل البطاقة بجودة عالية (PNG)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- إشعار التوست -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -644,6 +708,7 @@
   <script src="js/particles.js"></script>
   <script src="js/envelope.js"></script>
   <script src="js/rsvp.js"></script>
+  <script src="js/magic.js"></script>
   <script src="js/main.js"></script>
 </body>
 
