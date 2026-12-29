@@ -272,6 +272,158 @@ body {
   text-align: left;
 }
 
+/* حقل كلمة المرور مع زر العين */
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input--with-eye {
+  padding-left: 46px;
+}
+
+.password-eye-btn {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #DFBE7B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.password-eye-btn:hover {
+  background: rgba(223, 190, 123, 0.14);
+  color: #FFF4D4;
+}
+
+/* المودالات (الإضافة وتأكيد الحذف) */
+.dash-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(10, 7, 6, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.dash-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dash-modal {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: rgba(30, 23, 19, 0.98);
+  border: 1px solid rgba(223, 190, 123, 0.42);
+  border-radius: 24px;
+  padding: 26px 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.26s ease;
+}
+
+.dash-modal-backdrop.is-open .dash-modal {
+  transform: translateY(0) scale(1);
+}
+
+.dash-modal--confirm {
+  max-width: 410px;
+  text-align: center;
+}
+
+.dash-modal__close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 190, 123, 0.35);
+  background: rgba(45, 34, 28, 0.9);
+  color: #F4DC9F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dash-modal__warn-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(214, 69, 93, 0.16);
+  border: 1.5px solid rgba(240, 102, 124, 0.48);
+  color: #FF9EAA;
+}
+
+.dash-modal__warn-icon .material-symbols-rounded {
+  font-size: 1.8rem;
+}
+
+.dash-modal__title {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  color: #F4DC9F;
+  margin-bottom: 14px;
+}
+
+.dash-modal__desc {
+  font-size: 0.94rem;
+  color: #D8C7B6;
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
+.dash-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dash-modal--confirm .dash-modal__actions {
+  justify-content: center;
+}
+
+.btn--danger-solid {
+  background: linear-gradient(135deg, #B83349 0%, #D94E65 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(217, 78, 101, 0.3);
+}
+
+.modal-preview-img {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 190, 123, 0.35);
+  margin-bottom: 12px;
+  background: #1B1411;
+}
+
 .range-input {
   width: 100%;
   accent-color: #DFBE7B;

@@ -31,6 +31,142 @@
     toastTimer = setTimeout(() => el.classList.remove("is-shown"), 3200);
   }
 
+  /* --------------------------------------------------------------------------
+     مودال تأكيد الحذف أو إعادة التعيين (بديل احترافي عن window.confirm)
+     -------------------------------------------------------------------------- */
+  let confirmResolve = null;
+  function openConfirmModal({ title, message, confirmText = "تأكيد الحذف" }) {
+    const modal = document.getElementById("dash-confirm-modal");
+    const titleEl = document.getElementById("dash-confirm-title");
+    const msgEl = document.getElementById("dash-confirm-message");
+    const okTextEl = document.getElementById("dash-confirm-ok-text");
+    if (!modal) return Promise.resolve(false);
+
+    if (titleEl) titleEl.textContent = title || "تأكيد الإجراء";
+    if (msgEl) msgEl.textContent = message || "هل أنت متأكد؟";
+    if (okTextEl) okTextEl.textContent = confirmText;
+
+    modal.classList.add("is-open");
+    return new Promise((resolve) => {
+      confirmResolve = resolve;
+    });
+  }
+
+  function closeConfirmModal(result) {
+    const modal = document.getElementById("dash-confirm-modal");
+    if (modal) modal.classList.remove("is-open");
+    if (typeof confirmResolve === "function") {
+      const fn = confirmResolve;
+      confirmResolve = null;
+      fn(Boolean(result));
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     مودال إضافة عنصر جديد (محطة حكاية / فقرة برنامج / صورة ألبوم)
+     -------------------------------------------------------------------------- */
+  let currentAddType = null;
+  function openAddModal(type) {
+    const modal = document.getElementById("dash-add-modal");
+    const titleEl = document.getElementById("dash-add-title");
+    const fieldsEl = document.getElementById("dash-add-fields");
+    if (!modal || !fieldsEl) return;
+
+    currentAddType = type;
+
+    if (type === "story") {
+      if (titleEl) titleEl.textContent = "إضافة محطة جديدة في حكايتنا";
+      fieldsEl.innerHTML = `
+        <div class="grid-2">
+          <div class="field">
+            <label for="add-story-date">التاريخ / الفترة</label>
+            <input id="add-story-date" type="text" class="input" placeholder="مثال: شتاء ٢٠٢٦" required />
+          </div>
+          <div class="field">
+            <label for="add-story-title">عنوان المحطة</label>
+            <input id="add-story-title" type="text" class="input" placeholder="مثال: كتب الكتاب" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="add-story-text">الوصف</label>
+          <textarea id="add-story-text" rows="3" class="input" placeholder="اكتب تفاصيل هذه الذكرى الجميلة..." required></textarea>
+        </div>
+        <div class="field">
+          <label for="add-story-icon">الأيقونة (Material Symbol)</label>
+          <input id="add-story-icon" type="text" class="input input--ltr" value="favorite" />
+          <div class="quick-chips" style="margin-top: 6px;">
+            <button type="button" class="chip-btn" data-pick-icon="favorite">♥ favorite</button>
+            <button type="button" class="chip-btn" data-pick-icon="auto_awesome">✦ auto_awesome</button>
+            <button type="button" class="chip-btn" data-pick-icon="diamond">◆ diamond</button>
+            <button type="button" class="chip-btn" data-pick-icon="celebration">🎉 celebration</button>
+          </div>
+        </div>
+      `;
+    } else if (type === "schedule") {
+      if (titleEl) titleEl.textContent = "إضافة فقرة جديدة لبرنامج الحفل";
+      fieldsEl.innerHTML = `
+        <div class="field">
+          <label for="add-sched-title">اسم الفقرة</label>
+          <input id="add-sched-title" type="text" class="input" placeholder="مثال: الرقصة الأولى للعروسين" required />
+        </div>
+        <div class="field">
+          <label for="add-sched-icon">الأيقونة (Material Symbol)</label>
+          <input id="add-sched-icon" type="text" class="input input--ltr" value="auto_awesome" />
+          <div class="quick-chips" style="margin-top: 6px;">
+            <button type="button" class="chip-btn" data-pick-icon="music_note">music_note</button>
+            <button type="button" class="chip-btn" data-pick-icon="restaurant">restaurant</button>
+            <button type="button" class="chip-btn" data-pick-icon="cake">cake</button>
+            <button type="button" class="chip-btn" data-pick-icon="photo_camera">photo_camera</button>
+            <button type="button" class="chip-btn" data-pick-icon="celebration">celebration</button>
+          </div>
+        </div>
+      `;
+    } else if (type === "gallery") {
+      if (titleEl) titleEl.textContent = "إضافة صورة جديدة للألبوم";
+      fieldsEl.innerHTML = `
+        <img id="add-gal-preview" class="modal-preview-img" src="assets/images/couple-hero.svg" alt="معاينة الصورة" />
+        <div class="field">
+          <label for="add-gal-src">مسار أو رابط الصورة</label>
+          <input id="add-gal-src" type="text" class="input input--ltr" value="assets/images/couple-hero.svg" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="add-gal-subtitle">العنوان الصغير</label>
+            <input id="add-gal-subtitle" type="text" class="input" placeholder="مثال: جلسة التصوير" />
+          </div>
+          <div class="field">
+            <label for="add-gal-caption">التعليق أسفل الصورة</label>
+            <input id="add-gal-caption" type="text" class="input" placeholder="مثال: لحظة لا تُنسى" required />
+          </div>
+        </div>
+      `;
+
+      const srcInput = document.getElementById("add-gal-src");
+      const preview = document.getElementById("add-gal-preview");
+      srcInput?.addEventListener("input", () => {
+        if (preview && srcInput.value.trim()) preview.src = srcInput.value.trim();
+      });
+    }
+
+    fieldsEl.querySelectorAll("[data-pick-icon]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-pick-icon");
+        const target = fieldsEl.querySelector("#add-story-icon, #add-sched-icon");
+        if (target) target.value = val;
+      });
+    });
+
+    modal.classList.add("is-open");
+    const firstInput = fieldsEl.querySelector("input, textarea");
+    if (firstInput) setTimeout(() => firstInput.focus(), 100);
+  }
+
+  function closeAddModal() {
+    const modal = document.getElementById("dash-add-modal");
+    if (modal) modal.classList.remove("is-open");
+    currentAddType = null;
+  }
+
   function setVal(id, value) {
     const el = document.getElementById(id);
     if (el) el.value = value == null ? "" : String(value);
@@ -262,10 +398,18 @@
     });
 
     container.querySelectorAll("[data-del-story]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const idx = Number(btn.getAttribute("data-del-story"));
+        const title = (state.story[idx] && state.story[idx].title) || `محطة #${idx + 1}`;
+        const ok = await openConfirmModal({
+          title: "حذف محطة من حكايتنا",
+          message: `هل تريد حذف «${title}» من قائمة حكايتنا؟`,
+          confirmText: "حذف المحطة"
+        });
+        if (!ok) return;
         state.story.splice(idx, 1);
         renderStoryEditor();
+        showToast("تم حذف المحطة — لا تنسَ الضغط على حفظ التغييرات");
       });
     });
 
@@ -325,10 +469,18 @@
     });
 
     container.querySelectorAll("[data-del-sched]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const idx = Number(btn.getAttribute("data-del-sched"));
+        const title = (state.schedule[idx] && state.schedule[idx].title) || `فقرة #${idx + 1}`;
+        const ok = await openConfirmModal({
+          title: "حذف فقرة من برنامج الحفل",
+          message: `هل تريد حذف فقرة «${title}»؟`,
+          confirmText: "حذف الفقرة"
+        });
+        if (!ok) return;
         state.schedule.splice(idx, 1);
         renderScheduleEditor();
+        showToast("تم حذف الفقرة — لا تنسَ الضغط على حفظ التغييرات");
       });
     });
 
@@ -399,10 +551,18 @@
     });
 
     container.querySelectorAll("[data-del-gal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const idx = Number(btn.getAttribute("data-del-gal"));
+        const caption = (state.gallery[idx] && (state.gallery[idx].subtitle || state.gallery[idx].caption)) || `صورة #${idx + 1}`;
+        const ok = await openConfirmModal({
+          title: "حذف صورة من الألبوم",
+          message: `هل تريد حذف «${caption}» من ألبوم الصور؟`,
+          confirmText: "حذف الصورة"
+        });
+        if (!ok) return;
         state.gallery.splice(idx, 1);
         renderGalleryEditor();
+        showToast("تم حذف الصورة — لا تنسَ الضغط على حفظ التغييرات");
       });
     });
 
@@ -537,7 +697,12 @@
   }
 
   async function resetSettings() {
-    if (!window.confirm("هل أنت متأكد من استعادة جميع النصوص والإعدادات الافتراضية؟")) return;
+    const ok = await openConfirmModal({
+      title: "استعادة الإعدادات الافتراضية",
+      message: "سيتم حذف جميع التعديلات المخصصة والعودة للإعدادات الأصلية. هل تريد المتابعة؟",
+      confirmText: "نعم، استعادة الافتراضي"
+    });
+    if (!ok) return;
     try {
       const res = await fetch("/api/settings", {
         method: "DELETE",
@@ -651,7 +816,13 @@
     listEl.querySelectorAll("[data-del-wish]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const id = btn.getAttribute("data-del-wish");
-        if (!window.confirm("حذف هذه التهنئة نهائياً من قاعدة البيانات؟")) return;
+        const wishObj = allWishes.find((w) => w.id === id);
+        const ok = await openConfirmModal({
+          title: "حذف التهنئة نهائياً",
+          message: `هل تريد حذف تهنئة «${(wishObj && wishObj.name) || "هذا الضيف"}» من قاعدة البيانات؟`,
+          confirmText: "حذف التهنئة"
+        });
+        if (!ok) return;
         btn.disabled = true;
         try {
           const res = await fetch("/api/wishes", {
@@ -681,10 +852,73 @@
      8. تهيئة الأحداث عند فتح الصفحة
      -------------------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", async () => {
-    // نموذج الدخول
+    // نموذج الدخول + زر العين لإظهار/إخفاء كلمة المرور
     const loginForm = document.getElementById("dash-login-form");
     const loginErr = document.getElementById("dash-login-error");
     const pwInput = document.getElementById("dash-password");
+    const pwToggleBtn = document.getElementById("dash-password-toggle");
+    const pwEyeIcon = document.getElementById("dash-password-eye-icon");
+
+    pwToggleBtn?.addEventListener("click", () => {
+      if (!pwInput) return;
+      const isHidden = pwInput.type === "password";
+      pwInput.type = isHidden ? "text" : "password";
+      pwToggleBtn.setAttribute("aria-pressed", String(isHidden));
+      if (pwEyeIcon) pwEyeIcon.textContent = isHidden ? "visibility_off" : "visibility";
+    });
+
+    // أحداث مودال تأكيد الحذف
+    document.getElementById("dash-confirm-cancel")?.addEventListener("click", () => closeConfirmModal(false));
+    document.getElementById("dash-confirm-ok")?.addEventListener("click", () => closeConfirmModal(true));
+    document.getElementById("dash-confirm-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "dash-confirm-modal") closeConfirmModal(false);
+    });
+
+    // أحداث مودال الإضافة
+    document.getElementById("dash-add-close")?.addEventListener("click", closeAddModal);
+    document.getElementById("dash-add-cancel")?.addEventListener("click", closeAddModal);
+    document.getElementById("dash-add-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "dash-add-modal") closeAddModal();
+    });
+    document.getElementById("dash-add-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (currentAddType === "story") {
+        state.story = state.story || [];
+        state.story.push({
+          date: getVal("add-story-date"),
+          title: getVal("add-story-title"),
+          text: getVal("add-story-text"),
+          icon: getVal("add-story-icon") || "favorite"
+        });
+        renderStoryEditor();
+        showToast("تمت إضافة المحطة الجديدة — اضغط حفظ التغييرات لنشرها");
+      } else if (currentAddType === "schedule") {
+        state.schedule = state.schedule || [];
+        state.schedule.push({
+          title: getVal("add-sched-title"),
+          icon: getVal("add-sched-icon") || "auto_awesome"
+        });
+        renderScheduleEditor();
+        showToast("تمت إضافة الفقرة الجديدة — اضغط حفظ التغييرات لنشرها");
+      } else if (currentAddType === "gallery") {
+        state.gallery = state.gallery || [];
+        state.gallery.push({
+          src: getVal("add-gal-src"),
+          subtitle: getVal("add-gal-subtitle"),
+          caption: getVal("add-gal-caption")
+        });
+        renderGalleryEditor();
+        showToast("تمت إضافة الصورة للألبوم — اضغط حفظ التغييرات لنشرها");
+      }
+      closeAddModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAddModal();
+        closeConfirmModal(false);
+      }
+    });
 
     loginForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -749,24 +983,10 @@
       showLogin();
     });
 
-    // إضافة عناصر جديدة للقوائم
-    document.getElementById("add-story-btn")?.addEventListener("click", () => {
-      state.story = state.story || [];
-      state.story.push({ date: "تاريخ جديد", title: "محطة جديدة", text: "", icon: "favorite" });
-      renderStoryEditor();
-    });
-
-    document.getElementById("add-schedule-btn")?.addEventListener("click", () => {
-      state.schedule = state.schedule || [];
-      state.schedule.push({ title: "فقرة جديدة", icon: "auto_awesome" });
-      renderScheduleEditor();
-    });
-
-    document.getElementById("add-gallery-btn")?.addEventListener("click", () => {
-      state.gallery = state.gallery || [];
-      state.gallery.push({ src: "assets/images/couple-hero.svg", subtitle: "ذكرى جديدة", caption: "" });
-      renderGalleryEditor();
-    });
+    // إضافة عناصر جديدة عبر مودال أنيق
+    document.getElementById("add-story-btn")?.addEventListener("click", () => openAddModal("story"));
+    document.getElementById("add-schedule-btn")?.addEventListener("click", () => openAddModal("schedule"));
+    document.getElementById("add-gallery-btn")?.addEventListener("click", () => openAddModal("gallery"));
 
     // اختصارات صورة الغلاف ومستوى الصوت
     document.querySelectorAll("[data-hero-preset]").forEach((btn) => {

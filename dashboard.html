@@ -37,8 +37,14 @@
       <form id="dash-login-form" class="dash-form">
         <div class="field">
           <label for="dash-password">كلمة المرور</label>
-          <input id="dash-password" type="password" class="input" placeholder="أدخل كلمة مرور الإدارة..."
-            autocomplete="current-password" required />
+          <div class="password-wrap">
+            <input id="dash-password" type="password" class="input input--with-eye" placeholder="أدخل كلمة مرور الإدارة..."
+              autocomplete="current-password" required />
+            <button id="dash-password-toggle" type="button" class="password-eye-btn"
+              aria-label="إظهار أو إخفاء كلمة المرور" aria-pressed="false">
+              <span id="dash-password-eye-icon" class="material-symbols-rounded" aria-hidden="true">visibility</span>
+            </button>
+          </div>
         </div>
         <p id="dash-login-error" class="error-msg" hidden></p>
         <button id="dash-login-btn" type="submit" class="btn btn--gold btn--full">
@@ -436,6 +442,44 @@
       </button>
     </footer>
 
+  </div>
+
+  <!-- مودال إضافة عنصر جديد (محطة / فقرة / صورة) -->
+  <div id="dash-add-modal" class="dash-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dash-add-title">
+    <div class="dash-modal">
+      <button id="dash-add-close" type="button" class="dash-modal__close" aria-label="إغلاق">
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+      <h3 id="dash-add-title" class="dash-modal__title">إضافة عنصر جديد</h3>
+      <form id="dash-add-form" class="dash-modal__form">
+        <div id="dash-add-fields"></div>
+        <div class="dash-modal__actions">
+          <button id="dash-add-cancel" type="button" class="btn btn--ghost">إلغاء</button>
+          <button id="dash-add-submit" type="submit" class="btn btn--gold">
+            <span class="material-symbols-rounded" aria-hidden="true">add_circle</span>
+            <span>إضافة</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال تأكيد الحذف أو إعادة التعيين -->
+  <div id="dash-confirm-modal" class="dash-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dash-confirm-title">
+    <div class="dash-modal dash-modal--confirm">
+      <div class="dash-modal__warn-icon">
+        <span class="material-symbols-rounded" aria-hidden="true">warning</span>
+      </div>
+      <h3 id="dash-confirm-title" class="dash-modal__title">تأكيد الحذف</h3>
+      <p id="dash-confirm-message" class="dash-modal__desc">هل أنت متأكد من إتمام هذا الإجراء؟</p>
+      <div class="dash-modal__actions">
+        <button id="dash-confirm-cancel" type="button" class="btn btn--ghost">إلغاء</button>
+        <button id="dash-confirm-ok" type="button" class="btn btn--danger-solid">
+          <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+          <span id="dash-confirm-ok-text">تأكيد الحذف</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- إشعار التوست -->
