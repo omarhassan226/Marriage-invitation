@@ -234,14 +234,16 @@
   }
 
   function showDashboard() {
-    document.getElementById("dash-login-screen").hidden = true;
-    document.getElementById("dash-app").hidden = false;
+    const authLoader = document.getElementById("dash-auth-loading");
+    const app = document.getElementById("dash-app");
+    if (authLoader) authLoader.hidden = true;
+    if (app) app.hidden = false;
     loadInitialData();
   }
 
-  function showLogin() {
-    document.getElementById("dash-login-screen").hidden = false;
-    document.getElementById("dash-app").hidden = true;
+  function redirectToLogin() {
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+    window.location.replace("login.html");
   }
 
   /* --------------------------------------------------------------------------
@@ -852,20 +854,22 @@
      8. تهيئة الأحداث عند فتح الصفحة
      -------------------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", async () => {
-    // نموذج الدخول + زر العين لإظهار/إخفاء كلمة المرور
-    const loginForm = document.getElementById("dash-login-form");
-    const loginErr = document.getElementById("dash-login-error");
-    const pwInput = document.getElementById("dash-password");
-    const pwToggleBtn = document.getElementById("dash-password-toggle");
-    const pwEyeIcon = document.getElementById("dash-password-eye-icon");
+    // التحقق من الجلسة عند فتح الداشبورد — إذا لم يكن مسجلاً يتم التحويل لصفحة login.html
+    let savedPw = "";
+    try { savedPw = sessionStorage.getItem(SESSION_KEY) || ""; } catch (_) {}
+    if (!savedPw) {
+      redirectToLogin();
+      return;
+    }
 
-    pwToggleBtn?.addEventListener("click", () => {
-      if (!pwInput) return;
-      const isHidden = pwInput.type === "password";
-      pwInput.type = isHidden ? "text" : "password";
-      pwToggleBtn.setAttribute("aria-pressed", String(isHidden));
-      if (pwEyeIcon) pwEyeIcon.textContent = isHidden ? "visibility_off" : "visibility";
-    });
+    try {
+      await verifyPassword(savedPw);
+      adminPassword = savedPw;
+      showDashboard();
+    } catch (_) {
+      redirectToLogin();
+      return;
+    }
 
     // أحداث مودال تأكيد الحذف
     document.getElementById("dash-confirm-cancel")?.addEventListener("click", () => closeConfirmModal(false));
@@ -920,43 +924,6 @@
       }
     });
 
-    loginForm?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (loginErr) loginErr.hidden = true;
-      const pw = (pwInput?.value || "").trim();
-      if (!pw) return;
-
-      const btn = document.getElementById("dash-login-btn");
-      if (btn) btn.disabled = true;
-      try {
-        await verifyPassword(pw);
-        adminPassword = pw;
-        try { sessionStorage.setItem(SESSION_KEY, pw); } catch (_) {}
-        showDashboard();
-      } catch (err) {
-        if (loginErr) {
-          loginErr.textContent = err.message || "كلمة المرور غير صحيحة";
-          loginErr.hidden = false;
-        }
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    });
-
-    // استعادة الجلسة تلقائياً إن كان مسجلاً
-    let savedPw = "";
-    try { savedPw = sessionStorage.getItem(SESSION_KEY) || ""; } catch (_) {}
-    if (savedPw) {
-      try {
-        await verifyPassword(savedPw);
-        adminPassword = savedPw;
-        showDashboard();
-      } catch (_) {
-        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
-        showLogin();
-      }
-    }
-
     // التبويبات
     document.querySelectorAll(".dash-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -978,9 +945,7 @@
     document.getElementById("dash-reset-btn")?.addEventListener("click", resetSettings);
     document.getElementById("dash-logout-btn")?.addEventListener("click", () => {
       adminPassword = "";
-      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
-      if (pwInput) pwInput.value = "";
-      showLogin();
+      redirectToLogin();
     });
 
     // إضافة عناصر جديدة عبر مودال أنيق

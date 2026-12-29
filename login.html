@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>تسجيل الدخول — لوحة تحكم عُمر &amp; دنيا</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+  <main class="login-screen">
+    <div class="login-card">
+      <div class="login-card__badge">
+        <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
+      </div>
+      <h1 class="login-card__title">لوحة تحكم دعوة الزفاف</h1>
+      <p class="login-card__sub">أدخل كلمة مرور الإدارة للانتقال إلى لوحة تعديل تفاصيل دعوة عُمر &amp; دنيا</p>
+
+      <form id="dash-login-form" class="dash-form">
+        <div class="field">
+          <label for="dash-password">كلمة المرور</label>
+          <div class="password-wrap">
+            <input id="dash-password" type="password" class="input input--with-eye" placeholder="أدخل كلمة مرور الإدارة..."
+              autocomplete="current-password" required />
+            <button id="dash-password-toggle" type="button" class="password-eye-btn"
+              aria-label="إظهار أو إخفاء كلمة المرور" aria-pressed="false">
+              <span id="dash-password-eye-icon" class="material-symbols-rounded" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="dash-login-error" class="error-msg" hidden></p>
+
+        <button id="dash-login-btn" type="submit" class="btn btn--gold btn--full">
+          <span id="dash-login-spinner" class="btn-spinner" aria-hidden="true" hidden></span>
+          <span id="dash-login-icon" class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+          <span id="dash-login-text">دخول لوحة التحكم</span>
+        </button>
+      </form>
+
+      <a href="index.html" class="login-back-link">
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+        <span>العودة إلى صفحة الدعوة</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+
+</html>

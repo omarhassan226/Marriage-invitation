@@ -511,6 +511,51 @@ body {
   gap: 10px;
 }
 
+/* لودر دائري أنيق على زر الدخول وشاشة التحقق */
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.4px solid rgba(29, 20, 14, 0.25);
+  border-top-color: #1D140E;
+  animation: dashSpin 0.75s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.btn-spinner[hidden] {
+  display: none !important;
+}
+
+.btn-spinner--lg {
+  width: 38px;
+  height: 38px;
+  border-width: 3px;
+  border-color: rgba(223, 190, 123, 0.22);
+  border-top-color: #F4DC9F;
+}
+
+@keyframes dashSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-loading-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #DFBE7B;
+  font-size: 0.96rem;
+}
+
+.auth-loading-screen[hidden] {
+  display: none !important;
+}
+
 .quick-chips {
   display: flex;
   flex-wrap: wrap;

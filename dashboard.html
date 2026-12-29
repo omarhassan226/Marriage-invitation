@@ -23,45 +23,14 @@
 
 <body>
 
-  <!-- ======================================================================
-       شاشة تسجيل الدخول السرية للعريس
-       ====================================================================== -->
-  <section id="dash-login-screen" class="login-screen">
-    <div class="login-card">
-      <div class="login-card__badge">
-        <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
-      </div>
-      <h1 class="login-card__title">لوحة تحكم دعوة الزفاف</h1>
-      <p class="login-card__sub">أدخل كلمة مرور الإدارة لتعديل جميع تفاصيل دعوة عُمر &amp; دنيا مباشرةً</p>
-
-      <form id="dash-login-form" class="dash-form">
-        <div class="field">
-          <label for="dash-password">كلمة المرور</label>
-          <div class="password-wrap">
-            <input id="dash-password" type="password" class="input input--with-eye" placeholder="أدخل كلمة مرور الإدارة..."
-              autocomplete="current-password" required />
-            <button id="dash-password-toggle" type="button" class="password-eye-btn"
-              aria-label="إظهار أو إخفاء كلمة المرور" aria-pressed="false">
-              <span id="dash-password-eye-icon" class="material-symbols-rounded" aria-hidden="true">visibility</span>
-            </button>
-          </div>
-        </div>
-        <p id="dash-login-error" class="error-msg" hidden></p>
-        <button id="dash-login-btn" type="submit" class="btn btn--gold btn--full">
-          <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
-          <span>دخول لوحة التحكم</span>
-        </button>
-      </form>
-
-      <a href="index.html" class="login-back-link">
-        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-        <span>العودة إلى صفحة الدعوة</span>
-      </a>
-    </div>
-  </section>
+  <!-- شاشة تحميل سريعة أثناء التحقق من الجلسة -->
+  <div id="dash-auth-loading" class="auth-loading-screen">
+    <span class="btn-spinner btn-spinner--lg" aria-hidden="true"></span>
+    <p>جاري التحقق من صلاحية الدخول...</p>
+  </div>
 
   <!-- ======================================================================
-       واجهة الداشبورد المتكاملة (بعد تسجيل الدخول)
+       واجهة الداشبورد المتكاملة (صفحة مستقلة تماماً عن صفحة تسجيل الدخول)
        ====================================================================== -->
   <div id="dash-app" class="dash-app" hidden>
 
