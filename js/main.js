@@ -198,8 +198,57 @@
     }
   }
 
+  /* دمج الإعدادات المحفوظة من الداشبورد (MongoDB) فوق القيم الافتراضية */
+  function mergeWeddingConfig(target, incoming) {
+    if (!incoming || typeof incoming !== "object") return;
+    ["couple", "event", "venue", "music", "heroImage"].forEach((key) => {
+      if (incoming[key] && typeof incoming[key] === "object") {
+        target[key] = { ...(target[key] || {}), ...incoming[key] };
+      }
+    });
+    if (incoming.invitationVersions && typeof incoming.invitationVersions === "object") {
+      target.invitationVersions = target.invitationVersions || {};
+      if (incoming.invitationVersions.family) {
+        target.invitationVersions.family = {
+          ...(target.invitationVersions.family || {}),
+          ...incoming.invitationVersions.family
+        };
+      }
+      if (incoming.invitationVersions.friends) {
+        target.invitationVersions.friends = {
+          ...(target.invitationVersions.friends || {}),
+          ...incoming.invitationVersions.friends
+        };
+      }
+    }
+    if (Array.isArray(incoming.story) && incoming.story.length > 0) target.story = incoming.story;
+    if (Array.isArray(incoming.schedule) && incoming.schedule.length > 0) target.schedule = incoming.schedule;
+    if (Array.isArray(incoming.gallery) && incoming.gallery.length > 0) target.gallery = incoming.gallery;
+  }
+
+  async function loadRemoteSettings() {
+    if (window.location.protocol === "file:") return false;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const res = await fetch("/api/settings", { cache: "no-store", signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data && data.ok && data.settings) {
+        mergeWeddingConfig(cfg, data.settings);
+        return true;
+      }
+    } catch (_) {
+      // في حالة عدم توفر السيرفر يتم الاعتماد على config.js الافتراضي
+    }
+    return false;
+  }
+
   /* 2. العد التنازلي الحي */
+  let countdownIntervalId = null;
   function initCountdown() {
+    if (countdownIntervalId) clearInterval(countdownIntervalId);
     const targetMs = new Date(cfg.event.isoDate).getTime();
     const dEl = document.getElementById("cd-days");
     const hEl = document.getElementById("cd-hours");
@@ -220,10 +269,11 @@
         sEl.textContent = "00";
         if (liveMsg) {
           liveMsg.hidden = false;
-          liveMsg.textContent = "اليوم هو حفل زفافنا! أهلاً بكم في قاعة La Jole ببورسعيد";
+          liveMsg.textContent = `اليوم هو حفل زفافنا! أهلاً بكم في ${cfg.venue.name}`;
         }
         return;
       }
+      if (liveMsg) liveMsg.hidden = true;
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -237,7 +287,7 @@
     }
 
     tick();
-    setInterval(tick, 1000);
+    countdownIntervalId = setInterval(tick, 1000);
   }
 
   /* 3. إضافة الحدث إلى تقويم جوجل + تنزيل ملف .ics */
@@ -290,6 +340,8 @@
   }
 
   /* 4. عارض الصور المكبر (Lightbox) مع دعم السحب باللمس على الموبايل */
+  let lightboxBound = false;
+  let currentLightboxIdx = 0;
   function initLightbox() {
     const lightbox = document.getElementById("lightbox");
     const imgEl = document.getElementById("lightbox-img");
@@ -297,18 +349,20 @@
     const closeBtn = document.getElementById("lightbox-close");
     const prevBtn = document.getElementById("lightbox-prev");
     const nextBtn = document.getElementById("lightbox-next");
-    const photos = cfg.gallery || [];
 
-    if (!lightbox || !imgEl || photos.length === 0) return;
+    if (!lightbox || !imgEl) return;
 
-    let currentIdx = 0;
-    let touchStartX = 0;
+    function getPhotos() {
+      return (cfg && Array.isArray(cfg.gallery)) ? cfg.gallery : [];
+    }
 
     function showPhoto(index) {
-      currentIdx = (index + photos.length) % photos.length;
-      imgEl.src = photos[currentIdx].src;
-      imgEl.alt = photos[currentIdx].caption;
-      if (capEl) capEl.textContent = photos[currentIdx].caption;
+      const photos = getPhotos();
+      if (photos.length === 0) return;
+      currentLightboxIdx = (index + photos.length) % photos.length;
+      imgEl.src = photos[currentLightboxIdx].src;
+      imgEl.alt = photos[currentLightboxIdx].caption;
+      if (capEl) capEl.textContent = photos[currentLightboxIdx].caption;
       lightbox.classList.add("is-open");
     }
 
@@ -318,18 +372,22 @@
 
     document.querySelectorAll("[data-gallery-index]").forEach((el) => {
       const idx = Number(el.getAttribute("data-gallery-index"));
-      el.addEventListener("click", () => showPhoto(idx));
-      el.addEventListener("keydown", (e) => {
+      el.onclick = () => showPhoto(idx);
+      el.onkeydown = (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           showPhoto(idx);
         }
-      });
+      };
     });
 
+    if (lightboxBound) return;
+    lightboxBound = true;
+
+    let touchStartX = 0;
     if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
-    if (prevBtn) prevBtn.addEventListener("click", () => showPhoto(currentIdx - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => showPhoto(currentIdx + 1));
+    if (prevBtn) prevBtn.addEventListener("click", () => showPhoto(currentLightboxIdx - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => showPhoto(currentLightboxIdx + 1));
 
     lightbox.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].clientX;
@@ -338,7 +396,7 @@
     lightbox.addEventListener("touchend", (e) => {
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) > 45) {
-        showPhoto(dx > 0 ? currentIdx - 1 : currentIdx + 1);
+        showPhoto(dx > 0 ? currentLightboxIdx - 1 : currentLightboxIdx + 1);
       }
     }, { passive: true });
 
@@ -349,8 +407,8 @@
     document.addEventListener("keydown", (e) => {
       if (!lightbox.classList.contains("is-open")) return;
       if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") showPhoto(currentIdx + 1);
-      if (e.key === "ArrowRight") showPhoto(currentIdx - 1);
+      if (e.key === "ArrowLeft") showPhoto(currentLightboxIdx + 1);
+      if (e.key === "ArrowRight") showPhoto(currentLightboxIdx - 1);
     });
   }
 
@@ -401,7 +459,7 @@
   }
 
   /* نقطة البداية */
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
     const guestName = getGuestNameFromUrl();
     hydrateContent(guestName);
     initCountdown();
@@ -417,6 +475,17 @@
     }
     if (window.WeddingMagic) {
       window.WeddingMagic.init(guestName);
+    }
+
+    // جلب أي تعديلات محفوظة من الداشبورد (MongoDB) وتطبيقها فوراً
+    const updated = await loadRemoteSettings();
+    if (updated) {
+      hydrateContent(guestName);
+      initCountdown();
+      initCalendarButtons();
+      initLightbox();
+      document.querySelectorAll("#story-timeline .reveal, #schedule-grid .reveal, #gallery-grid .reveal")
+        .forEach((el) => el.classList.add("is-visible"));
     }
   });
 })();

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة تحكم دعوة زفاف عُمر &amp; دنيا</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       شاشة تسجيل الدخول السرية للعريس
+       ====================================================================== -->
+  <section id="dash-login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-card__badge">
+        <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
+      </div>
+      <h1 class="login-card__title">لوحة تحكم دعوة الزفاف</h1>
+      <p class="login-card__sub">أدخل كلمة مرور الإدارة لتعديل جميع تفاصيل دعوة عُمر &amp; دنيا مباشرةً</p>
+
+      <form id="dash-login-form" class="dash-form">
+        <div class="field">
+          <label for="dash-password">كلمة المرور</label>
+          <input id="dash-password" type="password" class="input" placeholder="أدخل كلمة مرور الإدارة..."
+            autocomplete="current-password" required />
+        </div>
+        <p id="dash-login-error" class="error-msg" hidden></p>
+        <button id="dash-login-btn" type="submit" class="btn btn--gold btn--full">
+          <span class="material-symbols-rounded" aria-hidden="true">lock_open</span>
+          <span>دخول لوحة التحكم</span>
+        </button>
+      </form>
+
+      <a href="index.html" class="login-back-link">
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+        <span>العودة إلى صفحة الدعوة</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       واجهة الداشبورد المتكاملة (بعد تسجيل الدخول)
+       ====================================================================== -->
+  <div id="dash-app" class="dash-app" hidden>
+
+    <!-- الشريط العلوي -->
+    <header class="dash-header">
+      <div class="dash-header__brand">
+        <span class="material-symbols-rounded dash-header__logo" aria-hidden="true">diamond</span>
+        <div>
+          <h1 class="dash-header__title">لوحة تحكم عُمر &amp; دنيا</h1>
+          <span id="dash-sync-status" class="dash-header__status">جاري التحميل...</span>
+        </div>
+      </div>
+
+      <div class="dash-header__actions">
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+          <span class="material-symbols-rounded" aria-hidden="true">family_restroom</span>
+          <span>معاينة الأهل</span>
+        </a>
+        <a href="index.html?v=friends" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+          <span class="material-symbols-rounded" aria-hidden="true">groups</span>
+          <span>معاينة الأصحاب</span>
+        </a>
+        <button id="dash-save-top-btn" type="button" class="btn btn--gold btn--sm">
+          <span class="material-symbols-rounded" aria-hidden="true">save</span>
+          <span>حفظ التغييرات</span>
+        </button>
+        <button id="dash-logout-btn" type="button" class="btn btn--danger btn--sm" title="تسجيل الخروج">
+          <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- شريط التبويبات -->
+    <nav class="dash-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+      <button type="button" class="dash-tab is-active" data-tab="couple" role="tab" aria-selected="true">
+        <span class="material-symbols-rounded" aria-hidden="true">favorite</span>
+        <span>العروسان</span>
+      </button>
+      <button type="button" class="dash-tab" data-tab="versions" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded" aria-hidden="true">diversity_3</span>
+        <span>نسختا الدعوة</span>
+      </button>
+      <button type="button" class="dash-tab" data-tab="event" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded" aria-hidden="true">event</span>
+        <span>الموعد والقاعة</span>
+      </button>
+      <button type="button" class="dash-tab" data-tab="story" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded" aria-hidden="true">auto_stories</span>
+        <span>حكايتنا</span>
+      </button>
+      <button type="button" class="dash-tab" data-tab="schedule" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded" aria-hidden="true">schedule</span>
+        <span>برنامج الحفل</span>
+      </button>
+      <button type="button" class="dash-tab" data-tab="media" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded" aria-hidden="true">photo_library</span>
+        <span>الألبوم والموسيقى</span>
+      </button>
+      <button type="button" class="dash-tab" data-tab="links" role="tab" aria-selected="false">
+        <span class="material-symbols-rounded" aria-hidden="true">share</span>
+        <span>الروابط والتهاني</span>
+      </button>
+    </nav>
+
+    <main class="dash-main">
+
+      <!-- 1. تبويب بيانات العروسين -->
+      <section class="dash-panel is-active" data-panel="couple">
+        <div class="panel-card">
+          <h2 class="panel-card__title">البيانات الأساسية والنصوص القرآنية</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-groomName">اسم العريس</label>
+              <input id="f-groomName" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-brideName">اسم العروس</label>
+              <input id="f-brideName" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-monogramArabic">الشارة العربية (الختم وأسفل الصورة)</label>
+              <input id="f-monogramArabic" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-bismillah">البسملة</label>
+              <input id="f-bismillah" type="text" class="input" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-quranVerse">الآية القرآنية</label>
+            <textarea id="f-quranVerse" rows="2" class="input"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-quranSurah">اسم السورة والآية</label>
+              <input id="f-quranSurah" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-closingDua">الدعاء الختامي (في التذييل والبطاقة)</label>
+              <input id="f-closingDua" type="text" class="input" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. تبويب نسختا الدعوة (الأهل والكبار + الأصحاب) -->
+      <section class="dash-panel" data-panel="versions">
+        <div class="grid-2">
+          <div class="panel-card">
+            <h2 class="panel-card__title">
+              <span class="material-symbols-rounded" aria-hidden="true">family_restroom</span>
+              <span>نسخة الأهل والكبار (الرابط الأساسي)</span>
+            </h2>
+            <div class="field">
+              <label for="f-fam-intro">عبارة التقديم</label>
+              <input id="f-fam-intro" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-fam-groomHost">عائلة العريس</label>
+              <input id="f-fam-groomHost" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-fam-brideHost">عائلة العروس</label>
+              <input id="f-fam-brideHost" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-fam-outro">عبارة الختام</label>
+              <input id="f-fam-outro" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-fam-quote">كلمة الترحيب أسفل الأسماء</label>
+              <textarea id="f-fam-quote" rows="3" class="input"></textarea>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-card__title">
+              <span class="material-symbols-rounded" aria-hidden="true">groups</span>
+              <span>نسخة الأصدقاء والشباب (?v=friends)</span>
+            </h2>
+            <div class="field">
+              <label for="f-fr-intro">عبارة التقديم</label>
+              <input id="f-fr-intro" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-fr-headline">نص الدعوة الرئيسي للأصحاب</label>
+              <textarea id="f-fr-headline" rows="3" class="input"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-fr-quote">كلمة الترحيب أسفل الأسماء</label>
+              <textarea id="f-fr-quote" rows="3" class="input"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. تبويب الموعد والقاعة -->
+      <section class="dash-panel" data-panel="event">
+        <div class="grid-2">
+          <div class="panel-card">
+            <h2 class="panel-card__title">موعد الحفل والعد التنازلي</h2>
+            <div class="field">
+              <label for="f-isoDate">تاريخ ووقت العد التنازلي (بداية الحفل)</label>
+              <input id="f-isoDate" type="datetime-local" class="input input--ltr" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-displayDay">اليوم</label>
+                <input id="f-displayDay" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="f-displayDate">التاريخ الميلادي (للعرض)</label>
+                <input id="f-displayDate" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="f-numericDate">التاريخ الرقمي (على الظرف)</label>
+                <input id="f-numericDate" type="text" class="input input--ltr" />
+              </div>
+              <div class="field">
+                <label for="f-displayHijri">التاريخ الهجري</label>
+                <input id="f-displayHijri" type="text" class="input" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-displayTime">الوقت المعروض</label>
+              <input id="f-displayTime" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-calendarTitle">عنوان الحدث في التقويم</label>
+              <input id="f-calendarTitle" type="text" class="input" />
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-card__title">القاعة والموقع الجغرافي</h2>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-venueName">اسم القاعة</label>
+                <input id="f-venueName" type="text" class="input" />
+              </div>
+              <div class="field">
+                <label for="f-venueCity">المدينة</label>
+                <input id="f-venueCity" type="text" class="input" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-venueAddress">العنوان التفصيلي</label>
+              <input id="f-venueAddress" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="f-venueMapsUrl">رابط الاتجاهات على خرائط جوجل</label>
+              <input id="f-venueMapsUrl" type="url" class="input input--ltr" />
+            </div>
+            <div class="field">
+              <label for="f-venueEmbedUrl">رابط الخريطة المضمّنة (Embed URL)</label>
+              <input id="f-venueEmbedUrl" type="url" class="input input--ltr" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. تبويب حكايتنا -->
+      <section class="dash-panel" data-panel="story">
+        <div class="panel-card">
+          <div class="panel-card__head">
+            <h2 class="panel-card__title">محطات حكايتنا (Love Story)</h2>
+            <button id="add-story-btn" type="button" class="btn btn--gold btn--sm">
+              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+              <span>إضافة محطة جديدة</span>
+            </button>
+          </div>
+          <div id="story-editor-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. تبويب برنامج الحفل -->
+      <section class="dash-panel" data-panel="schedule">
+        <div class="panel-card">
+          <div class="panel-card__head">
+            <h2 class="panel-card__title">فقرات برنامج ليلة الزفاف</h2>
+            <button id="add-schedule-btn" type="button" class="btn btn--gold btn--sm">
+              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+              <span>إضافة فقرة جديدة</span>
+            </button>
+          </div>
+          <div id="schedule-editor-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- 6. تبويب الألبوم والموسيقى -->
+      <section class="dash-panel" data-panel="media">
+        <div class="grid-2">
+          <div class="panel-card">
+            <h2 class="panel-card__title">صورة / مشهد الغلاف الرئيسي</h2>
+            <div class="field">
+              <label for="f-heroSrc">مسار الصورة أو المشهد المتحرك</label>
+              <input id="f-heroSrc" type="text" class="input input--ltr" />
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" data-hero-preset="assets/images/couple-dance.svg">المشهد الراقص المتحرك</button>
+              <button type="button" class="chip-btn" data-hero-preset="assets/images/couple-hero.svg">الصورة الكلاسيكية الثابتة</button>
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <label for="f-heroAlt">الوصف البديل (Alt)</label>
+              <input id="f-heroAlt" type="text" class="input" />
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-card__title">موسيقى الزفاف</h2>
+            <div class="field">
+              <label for="f-musicPath">مسار ملف الصوت (MP3)</label>
+              <input id="f-musicPath" type="text" class="input input--ltr" />
+            </div>
+            <div class="field">
+              <label for="f-musicTitle">اسم المقطوعة</label>
+              <input id="f-musicTitle" type="text" class="input" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-musicVolume">مستوى الصوت (<span id="f-musicVolume-val">60%</span>)</label>
+                <input id="f-musicVolume" type="range" min="0" max="100" value="60" class="range-input" />
+              </div>
+              <div class="field field--check">
+                <label class="checkbox-label">
+                  <input id="f-musicAutoplay" type="checkbox" />
+                  <span>تشغيل تلقائي عند فتح الظرف</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 20px;">
+          <div class="panel-card__head">
+            <h2 class="panel-card__title">ألبوم صور العروسين</h2>
+            <button id="add-gallery-btn" type="button" class="btn btn--gold btn--sm">
+              <span class="material-symbols-rounded" aria-hidden="true">add_photo_alternate</span>
+              <span>إضافة صورة</span>
+            </button>
+          </div>
+          <div id="gallery-editor-list" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. تبويب صانع الروابط (الأهل/الأصحاب) + إدارة التهاني -->
+      <section class="dash-panel" data-panel="links">
+        <div class="grid-2">
+          <!-- صانع الروابط الحصري للعريس -->
+          <div class="panel-card">
+            <h2 class="panel-card__title">
+              <span class="material-symbols-rounded" aria-hidden="true">link</span>
+              <span>صانع روابط الدعوة (الأهل / الأصحاب)</span>
+            </h2>
+            <p class="panel-card__hint">اصنع رابطاً مخصصاً لأي ضيف مع اختيار النسخة المناسبة له دون أن يرى الضيوف خيار التبديل.</p>
+
+            <div class="version-switch">
+              <label class="version-pill">
+                <input type="radio" name="dash-link-version" value="family" checked />
+                <span>نسخة الأهل والكبار</span>
+              </label>
+              <label class="version-pill">
+                <input type="radio" name="dash-link-version" value="friends" />
+                <span>نسخة الأصدقاء والشباب</span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="dash-guest-name">اسم الضيف أو العائلة (اختياري)</label>
+              <input id="dash-guest-name" type="text" class="input" placeholder="مثال: أ. كريم محمود والعائلة" />
+            </div>
+
+            <div id="dash-generated-url" class="url-preview"></div>
+
+            <div class="btn-row">
+              <button id="dash-copy-url-btn" type="button" class="btn btn--gold">
+                <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+                <span>نسخ الرابط</span>
+              </button>
+              <a id="dash-wa-share-btn" href="#" target="_blank" rel="noopener" class="btn btn--whatsapp">
+                <span class="material-symbols-rounded" aria-hidden="true">share</span>
+                <span>إرسال عبر واتساب</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- إدارة وحذف التهاني -->
+          <div class="panel-card">
+            <div class="panel-card__head">
+              <h2 class="panel-card__title">
+                <span class="material-symbols-rounded" aria-hidden="true">forum</span>
+                <span>إدارة التهاني (<span id="dash-wishes-count">0</span>)</span>
+              </h2>
+              <button id="dash-refresh-wishes-btn" type="button" class="btn btn--ghost btn--sm">
+                <span class="material-symbols-rounded" aria-hidden="true">refresh</span>
+                <span>تحديث</span>
+              </button>
+            </div>
+            <div class="field">
+              <input id="dash-wishes-search" type="search" class="input" placeholder="ابحث باسم الضيف أو نص التهنئة..." />
+            </div>
+            <div id="dash-wishes-list" class="wishes-admin-list"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- شريط الحفظ وإعادة التعيين السفلي -->
+    <footer class="dash-footer-bar">
+      <button id="dash-reset-btn" type="button" class="btn btn--danger btn--sm">
+        <span class="material-symbols-rounded" aria-hidden="true">restart_alt</span>
+        <span>استعادة الإعدادات الافتراضية</span>
+      </button>
+      <button id="dash-save-bottom-btn" type="button" class="btn btn--gold">
+        <span class="material-symbols-rounded" aria-hidden="true">cloud_upload</span>
+        <span>حفظ ونشر جميع التغييرات الآن</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- إشعار التوست -->
+  <div id="dash-toast" class="dash-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
