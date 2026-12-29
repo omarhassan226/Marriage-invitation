@@ -411,17 +411,18 @@
         if (!ok) return;
         state.story.splice(idx, 1);
         renderStoryEditor();
-        showToast("تم حذف المحطة — لا تنسَ الضغط على حفظ التغييرات");
+        await saveSettings("تم حذف المحطة وحفظ التغيير في قاعدة البيانات ✓");
       });
     });
 
     container.querySelectorAll("[data-move-story]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const [i, dir] = btn.getAttribute("data-move-story").split(":").map(Number);
         const j = i + dir;
         if (j < 0 || j >= state.story.length) return;
         [state.story[i], state.story[j]] = [state.story[j], state.story[i]];
         renderStoryEditor();
+        await saveSettings("تم تحديث الترتيب وحفظه ✓");
       });
     });
   }
@@ -482,17 +483,18 @@
         if (!ok) return;
         state.schedule.splice(idx, 1);
         renderScheduleEditor();
-        showToast("تم حذف الفقرة — لا تنسَ الضغط على حفظ التغييرات");
+        await saveSettings("تم حذف الفقرة وحفظ التغيير في قاعدة البيانات ✓");
       });
     });
 
     container.querySelectorAll("[data-move-sched]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const [i, dir] = btn.getAttribute("data-move-sched").split(":").map(Number);
         const j = i + dir;
         if (j < 0 || j >= state.schedule.length) return;
         [state.schedule[i], state.schedule[j]] = [state.schedule[j], state.schedule[i]];
         renderScheduleEditor();
+        await saveSettings("تم تحديث الترتيب وحفظه ✓");
       });
     });
   }
@@ -564,17 +566,18 @@
         if (!ok) return;
         state.gallery.splice(idx, 1);
         renderGalleryEditor();
-        showToast("تم حذف الصورة — لا تنسَ الضغط على حفظ التغييرات");
+        await saveSettings("تم حذف الصورة وحفظ التغيير في قاعدة البيانات ✓");
       });
     });
 
     container.querySelectorAll("[data-move-gal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const [i, dir] = btn.getAttribute("data-move-gal").split(":").map(Number);
         const j = i + dir;
         if (j < 0 || j >= state.gallery.length) return;
         [state.gallery[i], state.gallery[j]] = [state.gallery[j], state.gallery[i]];
         renderGalleryEditor();
+        await saveSettings("تم تحديث الترتيب وحفظه ✓");
       });
     });
   }
@@ -663,7 +666,7 @@
     return updated;
   }
 
-  async function saveSettings() {
+  async function saveSettings(customToast) {
     const btns = [
       document.getElementById("dash-save-top-btn"),
       document.getElementById("dash-save-bottom-btn")
@@ -690,9 +693,11 @@
         statusEl.textContent = `تم الحفظ بنجاح • ${new Date().toLocaleTimeString("ar-EG")}`;
       }
       updateLinkBuilder();
-      showToast("تم حفظ ونشر جميع التغييرات على الموقع بنجاح! ✨");
+      showToast(typeof customToast === "string" && customToast ? customToast : "تم حفظ ونشر جميع التغييرات على الموقع بنجاح! ✨");
+      return true;
     } catch (err) {
       showToast(err.message || "حدث خطأ أثناء الحفظ");
+      return false;
     } finally {
       btns.forEach((b) => (b.disabled = false));
     }
@@ -884,8 +889,12 @@
     document.getElementById("dash-add-modal")?.addEventListener("click", (e) => {
       if (e.target.id === "dash-add-modal") closeAddModal();
     });
-    document.getElementById("dash-add-form")?.addEventListener("submit", (e) => {
+    document.getElementById("dash-add-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = document.getElementById("dash-add-submit");
+      if (submitBtn) submitBtn.disabled = true;
+
+      let toastMsg = "تمت الإضافة والحفظ في قاعدة البيانات ✓";
       if (currentAddType === "story") {
         state.story = state.story || [];
         state.story.push({
@@ -895,7 +904,7 @@
           icon: getVal("add-story-icon") || "favorite"
         });
         renderStoryEditor();
-        showToast("تمت إضافة المحطة الجديدة — اضغط حفظ التغييرات لنشرها");
+        toastMsg = "تمت إضافة المحطة وحفظها في قاعدة البيانات ✓";
       } else if (currentAddType === "schedule") {
         state.schedule = state.schedule || [];
         state.schedule.push({
@@ -903,7 +912,7 @@
           icon: getVal("add-sched-icon") || "auto_awesome"
         });
         renderScheduleEditor();
-        showToast("تمت إضافة الفقرة الجديدة — اضغط حفظ التغييرات لنشرها");
+        toastMsg = "تمت إضافة الفقرة وحفظها في قاعدة البيانات ✓";
       } else if (currentAddType === "gallery") {
         state.gallery = state.gallery || [];
         state.gallery.push({
@@ -912,8 +921,11 @@
           caption: getVal("add-gal-caption")
         });
         renderGalleryEditor();
-        showToast("تمت إضافة الصورة للألبوم — اضغط حفظ التغييرات لنشرها");
+        toastMsg = "تمت إضافة الصورة وحفظها في قاعدة البيانات ✓";
       }
+
+      await saveSettings(toastMsg);
+      if (submitBtn) submitBtn.disabled = false;
       closeAddModal();
     });
 
